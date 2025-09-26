@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Student / ID Verification · Smart Tap Nepal</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+</head>
+<body data-page="student-verification">
+  <div class="page">
+    <header class="page__header">
+      <h1 class="page__header-title">Student & ID Verification</h1>
+      <p class="page__header-subtitle">Upload once to unlock concession fares</p>
+    </header>
+
+    <main class="page__content">
+      <section class="card card--gradient">
+        <div class="row" style="align-items:center;">
+          <div>
+            <span class="text-muted">Status</span>
+            <div class="badge badge-blue" data-student-status>PENDING</div>
+          </div>
+          <div class="stack" style="align-items:flex-end;">
+            <span class="tag">Tribhuwan University</span>
+            <p class="text-muted" style="margin:0;">Submit a clear photo of your ID card.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title">Upload documents</h2>
+        <div class="stack">
+          <div class="input-group">
+            <label for="studentUpload">Student ID (front)</label>
+            <input id="studentUpload" data-student-upload type="file" accept="image/*" />
+          </div>
+          <div class="input-group">
+            <label for="studentNote">Additional notes</label>
+            <textarea id="studentNote" rows="3" placeholder="Mention expiration date or programme"></textarea>
+          </div>
+          <button class="button button--primary" type="button" data-student-submit>Toggle approval state</button>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title">What happens next?</h2>
+        <ol class="list">
+          <li class="list__item">We verify within 24 hours on working days.</li>
+          <li class="list__item">Once approved, student fares apply automatically.</li>
+          <li class="list__item">Carry your physical ID during inspections.</li>
+        </ol>
+      </section>
+    </main>
+
+        <nav class="bottom-nav" aria-label="Primary">
+      <a class="bottom-nav__item" data-page="dashboard" href="dashboard_home.html">
+        <span class="icon" aria-hidden="true">🏠</span>
+        <span>Home</span>
+      </a>
+      <a class="bottom-nav__item" data-page="topup" href="top_up_recharge.html">
+        <span class="icon" aria-hidden="true">💰</span>
+        <span>Top-up</span>
+      </a>
+      <a class="bottom-nav__item bottom-nav__item--highlight" data-page="tap" href="tap.html">
+        <span class="bottom-nav__highlight-circle">
+          <span class="icon" aria-hidden="true">📲</span>
+        </span>
+        <span>Tap</span>
+      </a>
+      <a class="bottom-nav__item" data-page="trips" href="trip_history.html">
+        <span class="icon" aria-hidden="true">🧾</span>
+        <span>Trips</span>
+      </a>
+      <a class="bottom-nav__item" data-page="profile" href="user_profile.html">
+        <span class="icon" aria-hidden="true">👤</span>
+        <span>Profile</span>
+      </a>
+    </nav>
+  </div>
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

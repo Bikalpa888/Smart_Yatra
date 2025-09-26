@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Card Management · Smart Tap Nepal</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+</head>
+<body data-page="card-management">
+  <div class="page">
+    <header class="page__header">
+      <h1 class="page__header-title">Tap cards</h1>
+      <p class="page__header-subtitle">Add, lock, and set defaults in seconds</p>
+    </header>
+
+    <main class="page__content">
+      <section class="section section--flush">
+        <ul class="list" data-card-list></ul>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title">Add a new card</h2>
+        <form class="stack" data-card-form>
+          <div class="input-group">
+            <label for="nickname">Card nickname</label>
+            <input id="nickname" name="nickname" type="text" required placeholder="Work commute" />
+          </div>
+          <div class="input-group">
+            <label for="issuer">Issuer / operator</label>
+            <input id="issuer" name="issuer" type="text" placeholder="Kathmandu Metro" />
+          </div>
+          <div class="input-group">
+            <label for="lastFour">Last four digits</label>
+            <input id="lastFour" name="lastFour" type="text" maxlength="4" pattern="\\d{4}" required placeholder="1234" />
+          </div>
+          <button class="button button--primary" type="submit">Save card</button>
+        </form>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title">Security tips</h2>
+        <ul class="list">
+          <li class="list__item">Lock your card before handing your phone to inspectors.</li>
+          <li class="list__item">Nickname cards for quick pickup during rush hours.</li>
+          <li class="list__item">Set a default so offline taps always choose the right card.</li>
+        </ul>
+      </section>
+    </main>
+
+        <nav class="bottom-nav" aria-label="Primary">
+      <a class="bottom-nav__item" data-page="dashboard" href="dashboard_home.html">
+        <span class="icon" aria-hidden="true">🏠</span>
+        <span>Home</span>
+      </a>
+      <a class="bottom-nav__item" data-page="topup" href="top_up_recharge.html">
+        <span class="icon" aria-hidden="true">💰</span>
+        <span>Top-up</span>
+      </a>
+      <a class="bottom-nav__item bottom-nav__item--highlight" data-page="tap" href="tap.html">
+        <span class="bottom-nav__highlight-circle">
+          <span class="icon" aria-hidden="true">📲</span>
+        </span>
+        <span>Tap</span>
+      </a>
+      <a class="bottom-nav__item" data-page="trips" href="trip_history.html">
+        <span class="icon" aria-hidden="true">🧾</span>
+        <span>Trips</span>
+      </a>
+      <a class="bottom-nav__item" data-page="profile" href="user_profile.html">
+        <span class="icon" aria-hidden="true">👤</span>
+        <span>Profile</span>
+      </a>
+    </nav>
+  </div>
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

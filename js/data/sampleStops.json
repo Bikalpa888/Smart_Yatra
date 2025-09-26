@@ -1,0 +1,68 @@
+{
+  "serviceId": "ring-road-express",
+  "stops": [
+    {
+      "id": "st-ratnapark",
+      "name": "Ratnapark Gate 3",
+      "lat": 27.7060,
+      "lng": 85.3147,
+      "sequence": 1,
+      "fareZone": "Zone A",
+      "scheduled": "06:12"
+    },
+    {
+      "id": "st-ghantaghar",
+      "name": "Ghantaghar",
+      "lat": 27.7074,
+      "lng": 85.3184,
+      "sequence": 2,
+      "fareZone": "Zone A",
+      "scheduled": "06:15"
+    },
+    {
+      "id": "st-kalimati",
+      "name": "Kalimati",
+      "lat": 27.7098,
+      "lng": 85.3249,
+      "sequence": 3,
+      "fareZone": "Zone B",
+      "scheduled": "06:19"
+    },
+    {
+      "id": "st-kalanki",
+      "name": "Kalanki",
+      "lat": 27.7118,
+      "lng": 85.3296,
+      "sequence": 4,
+      "fareZone": "Zone B",
+      "scheduled": "06:23"
+    },
+    {
+      "id": "st-sitapaila",
+      "name": "Sitapaila",
+      "lat": 27.7144,
+      "lng": 85.3341,
+      "sequence": 5,
+      "fareZone": "Zone C",
+      "scheduled": "06:27"
+    },
+    {
+      "id": "st-banasthali",
+      "name": "Banasthali",
+      "lat": 27.7168,
+      "lng": 85.3379,
+      "sequence": 6,
+      "fareZone": "Zone C",
+      "scheduled": "06:30"
+    },
+    {
+      "id": "st-soaltee",
+      "name": "Soaltee Mode",
+      "lat": 27.7195,
+      "lng": 85.3421,
+      "sequence": 7,
+      "fareZone": "Zone C",
+      "scheduled": "06:34"
+    }
+  ]
+}

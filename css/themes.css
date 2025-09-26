@@ -1,0 +1,55 @@
+body.theme-vibrant {
+  --bg: hsl(216 33% 97%);
+  --surface: hsl(0 0% 100%);
+  --text: hsl(220 24% 12%);
+  --muted: hsl(220 14% 42%);
+  --brand: hsl(209 92% 49%);
+  --accent: hsl(330 83% 56%);
+  --success: hsl(150 60% 40%);
+  --warning: hsl(35 90% 56%);
+  --error: hsl(3 84% 56%);
+  --grad-1: hsl(209 92% 49%);
+  --grad-2: hsl(330 83% 56%);
+}
+
+body.theme-dark {
+  --bg: hsl(222 24% 12%);
+  --surface: hsl(222 22% 16%);
+  --text: hsl(210 14% 92%);
+  --muted: hsl(210 12% 64%);
+  --brand: hsl(204 100% 66%);
+  --accent: hsl(330 85% 65%);
+  --success: hsl(145 70% 58%);
+  --warning: hsl(40 95% 65%);
+  --error: hsl(5 80% 65%);
+  --grad-1: hsl(204 100% 66%);
+  --grad-2: hsl(294 80% 68%);
+}
+
+body.theme-dark .bottom-nav {
+  box-shadow: 0 -8px 20px hsl(220 60% 4% / 0.55);
+}
+
+body.theme-high-contrast {
+  --bg: hsl(0 0% 100%);
+  --surface: hsl(0 0% 100%);
+  --text: hsl(0 0% 0%);
+  --muted: hsl(0 0% 20%);
+  --brand: hsl(216 100% 40%);
+  --accent: hsl(12 100% 40%);
+  --success: hsl(135 100% 30%);
+  --warning: hsl(45 100% 35%);
+  --error: hsl(355 100% 35%);
+  --grad-1: hsl(216 100% 40%);
+  --grad-2: hsl(12 100% 40%);
+}
+
+body.theme-high-contrast .page__header,
+body.theme-high-contrast .button--primary,
+body.theme-high-contrast .progress__bar {
+  background: linear-gradient(135deg, var(--grad-1), var(--grad-2));
+}
+
+body.theme-high-contrast .list__item {
+  border-bottom: 2px solid hsl(0 0% 0% / 0.12);
+}

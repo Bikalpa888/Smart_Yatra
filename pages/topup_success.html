@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Top-up Success · Smart Tap Nepal</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+</head>
+<body data-page="topup-receipt">
+  <div class="page" style="justify-content:center;">
+    <main class="page__content" style="gap:1.5rem;">
+      <section class="card card--gradient" data-tilt="true" style="text-align:center;">
+        <h1 style="margin:0;">Top-up successful</h1>
+        <p>Your balance has been updated.</p>
+        <p style="font-size:2rem;font-weight:700;" data-receipt-amount>NPR 0</p>
+        <p class="text-muted">Added to <span data-receipt-card>Tap Card</span></p>
+        <p class="text-muted" data-receipt-date>Just now</p>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title">Receipt</h2>
+        <ul class="list">
+          <li class="list__item">Payment ID: <code>TP-2318</code></li>
+          <li class="list__item">Method: eSewa / Khalti / Bank (mock)</li>
+          <li class="list__item">Status: Settled</li>
+        </ul>
+        <button class="button button--primary" type="button" onclick="alert('Pretending to download PDF...')">Download receipt</button>
+      </section>
+
+      <div class="row">
+        <a class="button button--ghost" href="top_up_recharge.html">Add more</a>
+        <a class="button button--primary" href="dashboard_home.html">Back to dashboard</a>
+      </div>
+    </main>
+        <nav class="bottom-nav" aria-label="Primary">
+      <a class="bottom-nav__item" data-page="dashboard" href="dashboard_home.html">
+        <span class="icon" aria-hidden="true">🏠</span>
+        <span>Home</span>
+      </a>
+      <a class="bottom-nav__item" data-page="topup" href="top_up_recharge.html">
+        <span class="icon" aria-hidden="true">💰</span>
+        <span>Top-up</span>
+      </a>
+      <a class="bottom-nav__item bottom-nav__item--highlight" data-page="tap" href="tap.html">
+        <span class="bottom-nav__highlight-circle">
+          <span class="icon" aria-hidden="true">📲</span>
+        </span>
+        <span>Tap</span>
+      </a>
+      <a class="bottom-nav__item" data-page="trips" href="trip_history.html">
+        <span class="icon" aria-hidden="true">🧾</span>
+        <span>Trips</span>
+      </a>
+      <a class="bottom-nav__item" data-page="profile" href="user_profile.html">
+        <span class="icon" aria-hidden="true">👤</span>
+        <span>Profile</span>
+      </a>
+    </nav>
+  </div>
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

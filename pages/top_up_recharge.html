@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Top-up & Recharge · Smart Tap Nepal</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+</head>
+<body data-page="topup">
+  <div class="page">
+    <header class="page__header">
+      <h1 class="page__header-title">Add balance</h1>
+      <p class="page__header-subtitle">Keep your Tap Card ready before you board</p>
+    </header>
+
+    <main class="page__content">
+      <section class="card card--gradient" data-tilt="true">
+        <div class="row" style="align-items:flex-end;">
+          <div>
+            <span class="text-muted">Current balance</span>
+            <p style="margin:0;font-size:2rem;font-weight:700;" data-topup-balance>NPR 0</p>
+          </div>
+          <div class="stack" style="align-items:flex-end;">
+            <span class="tag">Default card</span>
+            <strong data-topup-card>Tap Card</strong>
+          </div>
+        </div>
+        <div class="chip-set">
+          <span class="chip">No reload fee</span>
+          <span class="chip">Instant confirmation</span>
+          <span class="chip">Credit available <span data-credit-available>NPR 0</span></span>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title">Top-up amount</h2>
+        <form class="stack" data-topup-form>
+          <div class="grid grid--two">
+            <button type="button" class="button button--ghost" data-quick-amount="500">NPR 500</button>
+            <button type="button" class="button button--ghost" data-quick-amount="1000">NPR 1,000</button>
+            <button type="button" class="button button--ghost" data-quick-amount="1500">NPR 1,500</button>
+            <button type="button" class="button button--ghost" data-quick-amount="2000">NPR 2,000</button>
+          </div>
+          <div class="input-group">
+            <label for="topupAmount">Custom amount (NPR)</label>
+            <input id="topupAmount" name="amount" type="number" min="100" step="50" placeholder="500" required />
+          </div>
+          <div class="stack">
+            <span class="text-muted">Choose a payment option</span>
+            <div class="payment-options">
+              <label class="payment-option">
+                <div class="payment-option__info">
+                  <img src="../assets/payment-esewa.svg" alt="eSewa logo" />
+                  <div>
+                    <strong>eSewa wallet</strong>
+                    <p class="text-muted" style="margin:0;font-size:0.8rem;">Instant verification • No fee</p>
+                  </div>
+                </div>
+                <input type="radio" name="method" value="esewa" data-label="eSewa" required />
+              </label>
+              <label class="payment-option">
+                <div class="payment-option__info">
+                  <img src="../assets/payment-khalti.svg" alt="Khalti logo" />
+                  <div>
+                    <strong>Khalti wallet</strong>
+                    <p class="text-muted" style="margin:0;font-size:0.8rem;">Earn 2% reward points</p>
+                  </div>
+                </div>
+                <input type="radio" name="method" value="khalti" data-label="Khalti" />
+              </label>
+              <label class="payment-option">
+                <div class="payment-option__info">
+                  <img src="../assets/payment-fonepay.svg" alt="FonePay logo" />
+                  <div>
+                    <strong>FonePay QR</strong>
+                    <p class="text-muted" style="margin:0;font-size:0.8rem;">Scan from any banking app</p>
+                  </div>
+                </div>
+                <input type="radio" name="method" value="fonepay" data-label="FonePay" />
+              </label>
+              <label class="payment-option">
+                <div class="payment-option__info">
+                  <img src="../assets/payment-bank.svg" alt="Bank transfer icon" />
+                  <div>
+                    <strong>Bank transfer</strong>
+                    <p class="text-muted" style="margin:0;font-size:0.8rem;">Reflects in under 1 hour</p>
+                  </div>
+                </div>
+                <input type="radio" name="method" value="bank" data-label="Bank transfer" />
+              </label>
+            </div>
+          </div>
+          <button class="button button--primary" type="submit">Pay & add balance</button>
+        </form>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title">Ride now, pay within a week</h2>
+        <p class="text-muted">Tap on credit when your wallet is low. Repay within 7 days to keep access. Available today: <strong data-credit-available>NPR 0</strong></p>
+        <form class="credit-form" data-credit-form>
+          <div class="input-group">
+            <label for="creditAmount">Credit amount (min NPR 200)</label>
+            <input id="creditAmount" name="credit-amount" type="number" min="200" step="50" placeholder="500" required />
+          </div>
+          <div class="input-group">
+            <label for="creditPurpose">Purpose</label>
+            <input id="creditPurpose" name="credit-purpose" type="text" placeholder="Daily commute, airport ride…" />
+          </div>
+          <p class="text-muted" style="margin:0; font-size:0.85rem;">Due date: <strong>7 days</strong> from approval.</p>
+          <button class="button button--primary" type="submit">Unlock credit</button>
+        </form>
+        <h3 class="section__title" style="margin-top:1.5rem;">Your credit status</h3>
+        <ul class="list" data-credit-list></ul>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title">Payment methods</h2>
+        <p class="text-muted">Manage wallets and bank links to speed up checkout.</p>
+        <a class="button button--primary button--standalone" href="payment_methods.html">Manage payment methods</a>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title">Recent top-ups</h2>
+        <ul class="list" data-transaction-list></ul>
+      </section>
+    </main>
+
+        <nav class="bottom-nav" aria-label="Primary">
+      <a class="bottom-nav__item" data-page="dashboard" href="dashboard_home.html">
+        <span class="icon" aria-hidden="true">🏠</span>
+        <span>Home</span>
+      </a>
+      <a class="bottom-nav__item" data-page="topup" href="top_up_recharge.html">
+        <span class="icon" aria-hidden="true">💰</span>
+        <span>Top-up</span>
+      </a>
+      <a class="bottom-nav__item bottom-nav__item--highlight" data-page="tap" href="tap.html">
+        <span class="bottom-nav__highlight-circle">
+          <span class="icon" aria-hidden="true">📲</span>
+        </span>
+        <span>Tap</span>
+      </a>
+      <a class="bottom-nav__item" data-page="trips" href="trip_history.html">
+        <span class="icon" aria-hidden="true">🧾</span>
+        <span>Trips</span>
+      </a>
+      <a class="bottom-nav__item" data-page="profile" href="user_profile.html">
+        <span class="icon" aria-hidden="true">👤</span>
+        <span>Profile</span>
+      </a>
+    </nav>
+  </div>
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

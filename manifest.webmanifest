@@ -1,0 +1,25 @@
+{
+  "name": "Smart Tap Nepal",
+  "short_name": "SmartTap",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f0f4ff",
+  "theme_color": "#2d7bff",
+  "lang": "en",
+  "description": "Tap card companion for travel across Nepal with offline support and colorful UI.",
+  "icons": [
+    {
+      "src": "public/favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    }
+  ],
+  "categories": ["travel", "utilities"],
+  "screenshots": [
+    {
+      "src": "assets/screens/dashboard.png",
+      "sizes": "1280x720",
+      "type": "image/png"
+    }
+  ]
+}

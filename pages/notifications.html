@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Notifications · Smart Tap Nepal</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+</head>
+<body data-page="notifications">
+  <div class="page">
+    <header class="page__header">
+      <h1 class="page__header-title">Notifications</h1>
+      <p class="page__header-subtitle">Updates about rides, top-ups, passes, and alerts</p>
+    </header>
+
+    <main class="page__content">
+      <section class="section">
+        <div class="row">
+          <h2 class="section__title" style="margin:0;">Inbox</h2>
+          <button class="button button--ghost" type="button" data-notification-read-all>Mark all read</button>
+        </div>
+        <ul class="list" data-notification-list></ul>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title">Delivery preferences</h2>
+        <div class="stack">
+          <label class="row" style="justify-content:flex-start; gap:0.75rem;">
+            <span class="toggle">
+              <input type="checkbox" checked />
+              <span class="toggle__handle"></span>
+            </span>
+            <span>Ride alerts</span>
+          </label>
+          <label class="row" style="justify-content:flex-start; gap:0.75rem;">
+            <span class="toggle">
+              <input type="checkbox" checked />
+              <span class="toggle__handle"></span>
+            </span>
+            <span>Top-up confirmations</span>
+          </label>
+          <label class="row" style="justify-content:flex-start; gap:0.75rem;">
+            <span class="toggle">
+              <input type="checkbox" />
+              <span class="toggle__handle"></span>
+            </span>
+            <span>Promotions</span>
+          </label>
+        </div>
+      </section>
+    </main>
+
+        <nav class="bottom-nav" aria-label="Primary">
+      <a class="bottom-nav__item" data-page="dashboard" href="dashboard_home.html">
+        <span class="icon" aria-hidden="true">🏠</span>
+        <span>Home</span>
+      </a>
+      <a class="bottom-nav__item" data-page="topup" href="top_up_recharge.html">
+        <span class="icon" aria-hidden="true">💰</span>
+        <span>Top-up</span>
+      </a>
+      <a class="bottom-nav__item bottom-nav__item--highlight" data-page="tap" href="tap.html">
+        <span class="bottom-nav__highlight-circle">
+          <span class="icon" aria-hidden="true">📲</span>
+        </span>
+        <span>Tap</span>
+      </a>
+      <a class="bottom-nav__item" data-page="trips" href="trip_history.html">
+        <span class="icon" aria-hidden="true">🧾</span>
+        <span>Trips</span>
+      </a>
+      <a class="bottom-nav__item" data-page="profile" href="user_profile.html">
+        <span class="icon" aria-hidden="true">👤</span>
+        <span>Profile</span>
+      </a>
+    </nav>
+  </div>
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Us · Smart Tap Nepal</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+</head>
+<body data-page="contact-us">
+  <div class="page">
+    <header class="page__header">
+      <h1 class="page__header-title" data-i18n="contact.title">We are here to help</h1>
+      <p class="page__header-subtitle" data-i18n="contact.subtitle">Reach the Smart Tap Nepal team anytime</p>
+    </header>
+
+    <main class="page__content">
+      <section class="section">
+        <h2 class="section__title" data-i18n="contact.formTitle">Send us a message</h2>
+        <form class="stack" data-form-contact>
+          <div class="input-group" data-state="error">
+            <label for="contactName" data-i18n="contact.name">Full name</label>
+            <input id="contactName" name="name" type="text" placeholder="Sajina Lama" required />
+            <p class="input-group__error" data-i18n="contact.nameError">Name is required.</p>
+          </div>
+          <div class="input-group">
+            <label for="contactEmail" data-i18n="contact.email">Email</label>
+            <input id="contactEmail" name="email" type="email" placeholder="you@example.com" required />
+          </div>
+          <div class="input-group">
+            <label for="contactTopic" data-i18n="contact.topic">Topic</label>
+            <select id="contactTopic" name="topic">
+              <option value="support" data-i18n="contact.topicSupport">Customer support</option>
+              <option value="partnership" data-i18n="contact.topicPartnership">Partnership</option>
+              <option value="press" data-i18n="contact.topicPress">Press</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="contactMessage" data-i18n="contact.message">Message</label>
+            <textarea id="contactMessage" name="message" rows="4" placeholder="Describe your request in English or नेपाली"></textarea>
+          </div>
+          <div class="skeleton-stack" aria-hidden="true">
+            <span class="skeleton skeleton--line" style="width:80%;"></span>
+            <span class="skeleton skeleton--line" style="width:55%;"></span>
+          </div>
+          <button class="button button--primary" type="submit" data-i18n="contact.submit">Send message</button>
+        </form>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title" data-i18n="contact.channelsTitle">Other channels</h2>
+        <ul class="list">
+          <li class="list__item">
+            <strong data-i18n="contact.phone">Phone</strong>
+            <p class="text-muted" data-i18n="contact.phoneCopy">+977-1-555-1234 (06:00–22:00)</p>
+          </li>
+          <li class="list__item">
+            <strong data-i18n="contact.emailSupport">Email</strong>
+            <p class="text-muted" data-i18n="contact.emailSupportCopy">support@smarttapnepal.com</p>
+          </li>
+          <li class="list__item">
+            <strong data-i18n="contact.office">Office</strong>
+            <p class="text-muted" data-i18n="contact.officeCopy">Smart Tap HQ, New Baneshwor, Kathmandu</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title" data-i18n="contact.mapTitle">Visit us</h2>
+        <div class="skeleton" style="height:180px;"></div>
+        <p class="text-muted" data-i18n="contact.mapCopy">Map loading… drop-ins welcome during office hours.</p>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Primary">
+      <a class="bottom-nav__item" data-page="dashboard" href="dashboard_home.html">
+        <span class="icon" aria-hidden="true">🏠</span>
+        <span data-i18n="nav.home">Home</span>
+      </a>
+      <a class="bottom-nav__item" data-page="topup" href="top_up_recharge.html">
+        <span class="icon" aria-hidden="true">💰</span>
+        <span data-i18n="nav.topup">Top-up</span>
+      </a>
+      <a class="bottom-nav__item bottom-nav__item--highlight" data-page="tap" href="tap.html">
+        <span class="bottom-nav__highlight-circle">
+          <span class="icon" aria-hidden="true">📲</span>
+        </span>
+        <span data-i18n="nav.tap">Tap</span>
+      </a>
+      <a class="bottom-nav__item" data-page="trips" href="trip_history.html">
+        <span class="icon" aria-hidden="true">🧾</span>
+        <span data-i18n="nav.trips">Trips</span>
+      </a>
+      <a class="bottom-nav__item" data-page="profile" href="user_profile.html">
+        <span class="icon" aria-hidden="true">👤</span>
+        <span data-i18n="nav.profile">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <aside class="toast-stack" aria-live="polite">
+    <div class="toast toast--success" role="status">
+      <span class="toast__icon" aria-hidden="true">💬</span>
+      <div class="toast__content">
+        <span class="toast__title" data-i18n="contact.toastTitle">Message sent</span>
+        <span data-i18n="contact.toastBody">We will respond within 24 hours.</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="modal-overlay" data-modal="contact-confirm" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+      <header class="modal__header">
+        <h2 class="modal__title" id="contactModalTitle" data-i18n="contact.modalTitle">Call us instead?</h2>
+        <button class="button button--ghost button--icon" type="button" aria-label="Close" data-i18n="contact.modalClose">✖</button>
+      </header>
+      <div class="dialog">
+        <p data-i18n="contact.modalCopy">Dial +977-1-555-1234 for urgent support.</p>
+      </div>
+      <div class="modal__actions">
+        <button class="button button--ghost" type="button" data-i18n="contact.modalCancel">Keep writing</button>
+        <button class="button button--primary" type="button" data-i18n="contact.modalConfirm">Call now</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

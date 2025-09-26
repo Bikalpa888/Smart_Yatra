@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Cards · Smart Tap Nepal</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+</head>
+<body data-page="admin-cards">
+  <div class="page">
+    <header class="page__header">
+      <h1 class="page__header-title" data-i18n="adminCards.title">Card management</h1>
+      <p class="page__header-subtitle" data-i18n="adminCards.subtitle">Monitor physical and virtual card inventory</p>
+    </header>
+
+    <main class="page__content">
+      <section class="section">
+        <h2 class="section__title" data-i18n="adminCards.filtersTitle">Filters</h2>
+        <div class="chip-set">
+          <button class="chip" data-i18n="adminCards.filterAll">All</button>
+          <button class="chip" data-i18n="adminCards.filterVirtual">Virtual</button>
+          <button class="chip" data-i18n="adminCards.filterPhysical">Physical</button>
+          <button class="chip" data-i18n="adminCards.filterLocked">Locked</button>
+        </div>
+        <div class="skeleton-stack" aria-hidden="true">
+          <span class="skeleton skeleton--line"></span>
+          <span class="skeleton skeleton--line" style="width:40%;"></span>
+        </div>
+      </section>
+
+      <section class="section section--flush">
+        <h2 class="section__title" data-i18n="adminCards.listTitle">Cards overview</h2>
+        <ul class="list">
+          <li class="list__item list__item--row">
+            <div>
+              <strong data-i18n="adminCards.card1">Virtual ••2345</strong>
+              <p class="text-muted" data-i18n="adminCards.card1Copy">Owner: Sajina Lama · Balance NPR 820</p>
+            </div>
+            <div class="chip-set">
+              <a class="chip" href="admin_card_detail.html" data-i18n="adminCards.view">View</a>
+              <button class="chip" type="button" data-i18n="adminCards.freeze">Freeze</button>
+            </div>
+          </li>
+          <li class="list__item list__item--row">
+            <div>
+              <strong data-i18n="adminCards.card2">Physical ••9912</strong>
+              <p class="text-muted" data-i18n="adminCards.card2Copy">Owner: Ramesh Thapa · Locked</p>
+            </div>
+            <div class="chip-set">
+              <button class="chip" type="button" data-i18n="adminCards.unlock">Unlock</button>
+            </div>
+          </li>
+        </ul>
+        <div class="empty" data-i18n="adminCards.empty">No cards match this filter.</div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Primary">
+      <a class="bottom-nav__item" data-page="dashboard" href="dashboard_home.html">
+        <span class="icon" aria-hidden="true">🏠</span>
+        <span data-i18n="nav.home">Home</span>
+      </a>
+      <a class="bottom-nav__item" data-page="topup" href="top_up_recharge.html">
+        <span class="icon" aria-hidden="true">💰</span>
+        <span data-i18n="nav.topup">Top-up</span>
+      </a>
+      <a class="bottom-nav__item bottom-nav__item--highlight" data-page="tap" href="tap.html">
+        <span class="bottom-nav__highlight-circle">
+          <span class="icon" aria-hidden="true">📲</span>
+        </span>
+        <span data-i18n="nav.tap">Tap</span>
+      </a>
+      <a class="bottom-nav__item" data-page="trips" href="trip_history.html">
+        <span class="icon" aria-hidden="true">🧾</span>
+        <span data-i18n="nav.trips">Trips</span>
+      </a>
+      <a class="bottom-nav__item" data-page="profile" href="user_profile.html">
+        <span class="icon" aria-hidden="true">👤</span>
+        <span data-i18n="nav.profile">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <aside class="toast-stack" aria-live="polite">
+    <div class="toast toast--warning" role="status">
+      <span class="toast__icon" aria-hidden="true">🧊</span>
+      <div class="toast__content">
+        <span class="toast__title" data-i18n="adminCards.toastTitle">Card frozen</span>
+        <span data-i18n="adminCards.toastBody">Card ••2345 temporarily disabled.</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="modal-overlay" data-modal="adminCardsBulk" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="adminCardsModalTitle">
+      <header class="modal__header">
+        <h2 class="modal__title" id="adminCardsModalTitle" data-i18n="adminCards.modalTitle">Bulk action</h2>
+        <button class="button button--ghost button--icon" type="button" aria-label="Close" data-i18n="adminCards.modalClose">✖</button>
+      </header>
+      <div class="dialog">
+        <p data-i18n="adminCards.modalCopy">Select cards to freeze or unfreeze in bulk.</p>
+      </div>
+      <div class="modal__actions">
+        <button class="button button--ghost" type="button" data-i18n="adminCards.modalCancel">Cancel</button>
+        <button class="button button--primary" type="button" data-i18n="adminCards.modalConfirm">Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Refunds & Claims · Smart Tap Nepal</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+</head>
+<body data-page="refunds-claim">
+  <div class="page">
+    <header class="page__header">
+      <h1 class="page__header-title" data-i18n="refunds.title">Request a refund or claim</h1>
+      <p class="page__header-subtitle" data-i18n="refunds.subtitle">We will review your case within 3 working days</p>
+    </header>
+
+    <main class="page__content">
+      <section class="section">
+        <h2 class="section__title" data-i18n="refunds.formTitle">Submit details</h2>
+        <form class="stack" data-form-refund>
+          <div class="input-group" data-state="error">
+            <label for="refundType" data-i18n="refunds.typeLabel">Claim type</label>
+            <select id="refundType" name="type" required>
+              <option value="" disabled selected data-i18n="refunds.typePlaceholder">Choose a reason</option>
+              <option value="duplicate" data-i18n="refunds.typeDuplicate">Duplicate deduction</option>
+              <option value="failedTopup" data-i18n="refunds.typeFailed">Failed top-up</option>
+              <option value="fareDispute" data-i18n="refunds.typeFare">Incorrect fare charged</option>
+            </select>
+            <p class="input-group__error" data-i18n="refunds.typeError">Please select a claim type.</p>
+          </div>
+          <div class="input-group">
+            <label for="refundAmount" data-i18n="refunds.amountLabel">Amount (NPR)</label>
+            <input id="refundAmount" name="amount" type="number" min="1" placeholder="300" required />
+          </div>
+          <div class="input-group">
+            <label for="refundReference" data-i18n="refunds.referenceLabel">Transaction reference</label>
+            <input id="refundReference" name="reference" type="text" placeholder="TXN-123456" required />
+          </div>
+          <div class="input-group">
+            <label for="refundDescription" data-i18n="refunds.descriptionLabel">Tell us what happened</label>
+            <textarea id="refundDescription" name="description" rows="4" placeholder="Share details in English or नेपाली"></textarea>
+          </div>
+          <div class="skeleton-stack" aria-hidden="true">
+            <span class="skeleton skeleton--line" style="width:80%;"></span>
+            <span class="skeleton skeleton--line" style="width:50%;"></span>
+          </div>
+          <button class="button button--primary" type="submit" data-i18n="refunds.submit">Submit claim</button>
+        </form>
+      </section>
+
+      <section class="section section--flush">
+        <h2 class="section__title" data-i18n="refunds.listTitle">Recent claims</h2>
+        <ul class="list">
+          <li class="list__item">
+            <div class="row">
+              <div>
+                <strong data-i18n="refunds.claim1">NPR 200 duplicate fare</strong>
+                <p class="text-muted" data-i18n="refunds.claim1Copy">Submitted 1 day ago · Bus 32A</p>
+              </div>
+              <span class="status status--success" data-i18n="refunds.resolved">Resolved</span>
+            </div>
+          </li>
+          <li class="list__item">
+            <div class="row">
+              <div>
+                <strong data-i18n="refunds.claim2">eSewa top-up pending</strong>
+                <p class="text-muted" data-i18n="refunds.claim2Copy">Submitted 2 hours ago</p>
+              </div>
+              <span class="status status--warning" data-i18n="refunds.reviewing">Under review</span>
+            </div>
+          </li>
+        </ul>
+        <div class="empty" data-i18n="refunds.empty">No claims yet. You’re all clear!</div>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title" data-i18n="refunds.helpTitle">Need quick assistance?</h2>
+        <div class="grid grid--two">
+          <a class="button button--ghost" href="support_help.html" data-i18n="refunds.chat">Chat with support</a>
+          <button class="button button--ghost" type="button" data-i18n="refunds.call">Request a call back</button>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Primary">
+      <a class="bottom-nav__item" data-page="dashboard" href="dashboard_home.html">
+        <span class="icon" aria-hidden="true">🏠</span>
+        <span data-i18n="nav.home">Home</span>
+      </a>
+      <a class="bottom-nav__item" data-page="topup" href="top_up_recharge.html">
+        <span class="icon" aria-hidden="true">💰</span>
+        <span data-i18n="nav.topup">Top-up</span>
+      </a>
+      <a class="bottom-nav__item bottom-nav__item--highlight" data-page="tap" href="tap.html">
+        <span class="bottom-nav__highlight-circle">
+          <span class="icon" aria-hidden="true">📲</span>
+        </span>
+        <span data-i18n="nav.tap">Tap</span>
+      </a>
+      <a class="bottom-nav__item" data-page="trips" href="trip_history.html">
+        <span class="icon" aria-hidden="true">🧾</span>
+        <span data-i18n="nav.trips">Trips</span>
+      </a>
+      <a class="bottom-nav__item" data-page="profile" href="user_profile.html">
+        <span class="icon" aria-hidden="true">👤</span>
+        <span data-i18n="nav.profile">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <aside class="toast-stack" aria-live="polite">
+    <div class="toast toast--info" role="status">
+      <span class="toast__icon" aria-hidden="true">📝</span>
+      <div class="toast__content">
+        <span class="toast__title" data-i18n="refunds.toastTitle">Claim submitted</span>
+        <span data-i18n="refunds.toastBody">We emailed you a ticket number for tracking.</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="modal-overlay" data-modal="refunds-confirm" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="refundsModalTitle">
+      <header class="modal__header">
+        <h2 class="modal__title" id="refundsModalTitle" data-i18n="refunds.modalTitle">Confirm submission</h2>
+        <button class="button button--ghost button--icon" type="button" aria-label="Close" data-i18n="refunds.modalClose">✖</button>
+      </header>
+      <div class="dialog">
+        <p data-i18n="refunds.modalCopy">We will freeze the disputed amount until the claim is resolved.</p>
+      </div>
+      <div class="modal__actions">
+        <button class="button button--ghost" type="button" data-i18n="refunds.modalCancel">Cancel</button>
+        <button class="button button--primary" type="button" data-i18n="refunds.modalConfirm">Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

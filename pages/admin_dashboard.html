@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Dashboard · Smart Tap Nepal</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+</head>
+<body data-page="admin-dashboard">
+  <div class="page">
+    <header class="page__header">
+      <h1 class="page__header-title" data-i18n="adminDashboard.title">Operations overview</h1>
+      <p class="page__header-subtitle" data-i18n="adminDashboard.subtitle">Monitor riders, revenue, and alerts in real time</p>
+    </header>
+
+    <main class="page__content">
+      <section class="card card--gradient" data-tilt="true">
+        <strong data-i18n="adminDashboard.statsTitle">Today’s network summary</strong>
+        <div class="grid grid--two">
+          <div>
+            <span class="text-muted" data-i18n="adminDashboard.statsRiders">Active riders</span>
+            <strong data-i18n="adminDashboard.statsRidersValue">24,820</strong>
+          </div>
+          <div>
+            <span class="text-muted" data-i18n="adminDashboard.statsRevenue">Revenue</span>
+            <strong data-i18n="adminDashboard.statsRevenueValue">NPR 4.8M</strong>
+          </div>
+        </div>
+        <div class="quick-actions">
+          <a class="button button--primary" href="admin_alerts.html" data-i18n="adminDashboard.viewAlerts">View alerts</a>
+          <a class="button button--ghost" href="admin_transactions.html" data-i18n="adminDashboard.viewTransactions">Transactions</a>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title" data-i18n="adminDashboard.chartsTitle">Live KPIs</h2>
+        <div class="skeleton" style="height:180px;" aria-hidden="true"></div>
+        <p class="text-muted" data-i18n="adminDashboard.chartsCopy">Charts loading… showing ridership vs. revenue.</p>
+      </section>
+
+      <section class="section section--flush">
+        <h2 class="section__title" data-i18n="adminDashboard.tasksTitle">Ops tasks</h2>
+        <ul class="list" data-admin-tasks>
+          <li class="list__item list__item--row">
+            <div>
+              <strong data-i18n="adminDashboard.task1">Review 5 pending refunds</strong>
+              <p class="text-muted" data-i18n="adminDashboard.task1Copy">Tap IDs from Lalitpur cluster</p>
+            </div>
+            <span class="status status--warning" data-i18n="adminDashboard.taskDue">Due</span>
+          </li>
+          <li class="list__item list__item--row">
+            <div>
+              <strong data-i18n="adminDashboard.task2">Approve 12 KYC updates</strong>
+              <p class="text-muted" data-i18n="adminDashboard.task2Copy">Average wait 8 mins</p>
+            </div>
+            <span class="status status--success" data-i18n="adminDashboard.taskOnTrack">On track</span>
+          </li>
+        </ul>
+        <div class="empty" data-i18n="adminDashboard.empty">No tasks right now.</div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Primary">
+      <a class="bottom-nav__item" data-page="dashboard" href="dashboard_home.html">
+        <span class="icon" aria-hidden="true">🏠</span>
+        <span data-i18n="nav.home">Home</span>
+      </a>
+      <a class="bottom-nav__item" data-page="topup" href="top_up_recharge.html">
+        <span class="icon" aria-hidden="true">💰</span>
+        <span data-i18n="nav.topup">Top-up</span>
+      </a>
+      <a class="bottom-nav__item bottom-nav__item--highlight" data-page="tap" href="tap.html">
+        <span class="bottom-nav__highlight-circle">
+          <span class="icon" aria-hidden="true">📲</span>
+        </span>
+        <span data-i18n="nav.tap">Tap</span>
+      </a>
+      <a class="bottom-nav__item" data-page="trips" href="trip_history.html">
+        <span class="icon" aria-hidden="true">🧾</span>
+        <span data-i18n="nav.trips">Trips</span>
+      </a>
+      <a class="bottom-nav__item" data-page="profile" href="user_profile.html">
+        <span class="icon" aria-hidden="true">👤</span>
+        <span data-i18n="nav.profile">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <aside class="toast-stack" aria-live="polite">
+    <div class="toast toast--success" role="status">
+      <span class="toast__icon" aria-hidden="true">📈</span>
+      <div class="toast__content">
+        <span class="toast__title" data-i18n="adminDashboard.toastTitle">Metrics updated</span>
+        <span data-i18n="adminDashboard.toastBody">All KPIs refreshed 1 minute ago.</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="modal-overlay" data-modal="adminDashboardBroadcast" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="adminDashboardModalTitle">
+      <header class="modal__header">
+        <h2 class="modal__title" id="adminDashboardModalTitle" data-i18n="adminDashboard.modalTitle">Send network broadcast</h2>
+        <button class="button button--ghost button--icon" type="button" aria-label="Close" data-i18n="adminDashboard.modalClose">✖</button>
+      </header>
+      <div class="dialog">
+        <div class="input-group">
+          <label for="adminBroadcastMessage" data-i18n="adminDashboard.modalLabel">Message</label>
+          <textarea id="adminBroadcastMessage" rows="3" placeholder="System update in English / नेपाली"></textarea>
+        </div>
+      </div>
+      <div class="modal__actions">
+        <button class="button button--ghost" type="button" data-i18n="adminDashboard.modalCancel">Cancel</button>
+        <button class="button button--primary" type="button" data-i18n="adminDashboard.modalSend">Send broadcast</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

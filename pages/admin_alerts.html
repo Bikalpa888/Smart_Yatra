@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Alerts · Smart Tap Nepal</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+</head>
+<body data-page="admin-alerts">
+  <div class="page">
+    <header class="page__header">
+      <h1 class="page__header-title" data-i18n="adminAlerts.title">Network alerts</h1>
+      <p class="page__header-subtitle" data-i18n="adminAlerts.subtitle">Monitor disruptions and publish service messages</p>
+    </header>
+
+    <main class="page__content">
+      <section class="section">
+        <h2 class="section__title" data-i18n="adminAlerts.createTitle">Create alert</h2>
+        <form class="stack" data-form-admin-alerts>
+          <div class="input-group" data-state="error">
+            <label for="adminAlertsTitle" data-i18n="adminAlerts.titleLabel">Title</label>
+            <input id="adminAlertsTitle" type="text" placeholder="Rain disruption" required />
+            <p class="input-group__error" data-i18n="adminAlerts.titleError">Add a title.</p>
+          </div>
+          <div class="input-group">
+            <label for="adminAlertsMessage" data-i18n="adminAlerts.messageLabel">Message</label>
+            <textarea id="adminAlertsMessage" rows="3" placeholder="Describe impact in English / नेपाली"></textarea>
+          </div>
+          <div class="input-group">
+            <label for="adminAlertsSeverity" data-i18n="adminAlerts.severityLabel">Severity</label>
+            <select id="adminAlertsSeverity">
+              <option value="info" data-i18n="adminAlerts.severityInfo">Info</option>
+              <option value="warning" data-i18n="adminAlerts.severityWarning">Warning</option>
+              <option value="critical" data-i18n="adminAlerts.severityCritical">Critical</option>
+            </select>
+          </div>
+          <button class="button button--primary" type="submit" data-i18n="adminAlerts.publish">Publish alert</button>
+        </form>
+      </section>
+
+      <section class="section section--flush">
+        <h2 class="section__title" data-i18n="adminAlerts.activeTitle">Active alerts</h2>
+        <ul class="list">
+          <li class="list__item">
+            <div class="row">
+              <div>
+                <strong data-i18n="adminAlerts.alert1">Rain disruption · Metro Line 2</strong>
+                <p class="text-muted" data-i18n="adminAlerts.alert1Copy">Delays of 15 min</p>
+              </div>
+              <div class="chip-set">
+                <button class="chip" type="button" data-i18n="adminAlerts.update">Update</button>
+                <button class="chip" type="button" data-i18n="adminAlerts.resolve">Resolve</button>
+              </div>
+            </div>
+          </li>
+        </ul>
+        <div class="empty" data-i18n="adminAlerts.empty">No active alerts.</div>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title" data-i18n="adminAlerts.historyTitle">Alert history</h2>
+        <div class="skeleton-stack" aria-hidden="true">
+          <span class="skeleton skeleton--line"></span>
+          <span class="skeleton skeleton--line" style="width:55%;"></span>
+        </div>
+        <p class="text-muted" data-i18n="adminAlerts.historyCopy">Previous alerts archive loads automatically.</p>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Primary">
+      <a class="bottom-nav__item" data-page="dashboard" href="dashboard_home.html">
+        <span class="icon" aria-hidden="true">🏠</span>
+        <span data-i18n="nav.home">Home</span>
+      </a>
+      <a class="bottom-nav__item" data-page="topup" href="top_up_recharge.html">
+        <span class="icon" aria-hidden="true">💰</span>
+        <span data-i18n="nav.topup">Top-up</span>
+      </a>
+      <a class="bottom-nav__item bottom-nav__item--highlight" data-page="tap" href="tap.html">
+        <span class="bottom-nav__highlight-circle">
+          <span class="icon" aria-hidden="true">📲</span>
+        </span>
+        <span data-i18n="nav.tap">Tap</span>
+      </a>
+      <a class="bottom-nav__item" data-page="trips" href="trip_history.html">
+        <span class="icon" aria-hidden="true">🧾</span>
+        <span data-i18n="nav.trips">Trips</span>
+      </a>
+      <a class="bottom-nav__item" data-page="profile" href="user_profile.html">
+        <span class="icon" aria-hidden="true">👤</span>
+        <span data-i18n="nav.profile">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <aside class="toast-stack" aria-live="polite">
+    <div class="toast toast--warning" role="status">
+      <span class="toast__icon" aria-hidden="true">🚧</span>
+      <div class="toast__content">
+        <span class="toast__title" data-i18n="adminAlerts.toastTitle">Alert published</span>
+        <span data-i18n="adminAlerts.toastBody">Commuters notified across web and app.</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="modal-overlay" data-modal="adminAlertsResolve" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="adminAlertsModalTitle">
+      <header class="modal__header">
+        <h2 class="modal__title" id="adminAlertsModalTitle" data-i18n="adminAlerts.modalTitle">Resolve alert?</h2>
+        <button class="button button--ghost button--icon" type="button" aria-label="Close" data-i18n="adminAlerts.modalClose">✖</button>
+      </header>
+      <div class="dialog">
+        <p data-i18n="adminAlerts.modalCopy">Passengers will get a push notification that service is back to normal.</p>
+      </div>
+      <div class="modal__actions">
+        <button class="button button--ghost" type="button" data-i18n="adminAlerts.modalCancel">Cancel</button>
+        <button class="button button--primary" type="button" data-i18n="adminAlerts.modalConfirm">Resolve alert</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

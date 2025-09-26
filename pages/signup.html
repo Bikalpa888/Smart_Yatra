@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign Up · Smart Tap Nepal</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+</head>
+<body data-page="signup-new">
+  <div class="page">
+    <header class="page__header">
+      <h1 class="page__header-title" data-i18n="signup.title">Create your Smart Tap account</h1>
+      <p class="page__header-subtitle" data-i18n="signup.subtitle">Recharge, ride, and manage cards in one colorful hub</p>
+    </header>
+
+    <main class="page__content">
+      <section class="section">
+        <h2 class="section__title" data-i18n="signup.formTitle">Let’s get you started</h2>
+        <form class="stack" data-form-signup>
+          <div class="input-group" data-state="error">
+            <label for="signupFullName" data-i18n="signup.fullName">Full name</label>
+            <input id="signupFullName" name="fullName" type="text" placeholder="Sajina Lama" required />
+            <p class="input-group__error" data-i18n="signup.fullNameError">Please enter your full legal name (नेपाली / English)</p>
+          </div>
+          <div class="input-group">
+            <label for="signupEmail" data-i18n="signup.email">Email</label>
+            <input id="signupEmail" name="email" type="email" placeholder="you@example.com" required />
+          </div>
+          <div class="input-group">
+            <label for="signupPhone" data-i18n="signup.phone">Mobile number</label>
+            <input id="signupPhone" name="phone" type="tel" placeholder="98XXXXXXXX" inputmode="numeric" pattern="[0-9]{10}" required />
+          </div>
+          <div class="input-group">
+            <label for="signupPassword" data-i18n="signup.password">Password</label>
+            <input id="signupPassword" name="password" type="password" placeholder="Create a strong password" required />
+          </div>
+          <div class="input-group">
+            <label for="signupConfirm" data-i18n="signup.confirmPassword">Confirm password</label>
+            <input id="signupConfirm" name="confirm" type="password" placeholder="Re-type password" required />
+          </div>
+          <div class="chip-set">
+            <button class="chip" type="button" data-i18n="signup.socialEsewa">Continue with eSewa</button>
+            <button class="chip" type="button" data-i18n="signup.socialKhalti">Continue with Khalti</button>
+            <button class="chip" type="button" data-i18n="signup.socialGoogle">Continue with Google</button>
+          </div>
+          <div class="skeleton-stack" aria-hidden="true">
+            <span class="skeleton skeleton--line"></span>
+            <span class="skeleton skeleton--line" style="width:70%;"></span>
+          </div>
+          <button class="button button--primary" type="submit" data-i18n="signup.submit">Create account</button>
+          <p class="text-muted" data-i18n="signup.terms">By creating an account you agree to our <a href="terms_of_service.html">terms</a> and <a href="privacy_policy.html">privacy notice</a>.</p>
+        </form>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title" data-i18n="signup.progressTitle">What happens next?</h2>
+        <ol class="list">
+          <li class="list__item">
+            <strong data-i18n="signup.step1">Verify OTP</strong>
+            <p class="text-muted" data-i18n="signup.step1Copy">We will send a one-time passcode to your mobile in English/नेपाली.</p>
+          </li>
+          <li class="list__item">
+            <strong data-i18n="signup.step2">Upload KYC</strong>
+            <p class="text-muted" data-i18n="signup.step2Copy">Submit your नागरिकता / citizenship ID for instant review.</p>
+          </li>
+          <li class="list__item">
+            <strong data-i18n="signup.step3">Tap & ride</strong>
+            <p class="text-muted" data-i18n="signup.step3Copy">Activate a virtual or physical card and start commuting.</p>
+          </li>
+        </ol>
+        <div class="empty" data-i18n="signup.empty">
+          Already registered? <a href="login.html">Log in instead</a>.
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Primary">
+      <a class="bottom-nav__item" data-page="dashboard" href="dashboard_home.html">
+        <span class="icon" aria-hidden="true">🏠</span>
+        <span data-i18n="nav.home">Home</span>
+      </a>
+      <a class="bottom-nav__item" data-page="topup" href="top_up_recharge.html">
+        <span class="icon" aria-hidden="true">💰</span>
+        <span data-i18n="nav.topup">Top-up</span>
+      </a>
+      <a class="bottom-nav__item bottom-nav__item--highlight" data-page="tap" href="tap.html">
+        <span class="bottom-nav__highlight-circle">
+          <span class="icon" aria-hidden="true">📲</span>
+        </span>
+        <span data-i18n="nav.tap">Tap</span>
+      </a>
+      <a class="bottom-nav__item" data-page="trips" href="trip_history.html">
+        <span class="icon" aria-hidden="true">🧾</span>
+        <span data-i18n="nav.trips">Trips</span>
+      </a>
+      <a class="bottom-nav__item" data-page="profile" href="user_profile.html">
+        <span class="icon" aria-hidden="true">👤</span>
+        <span data-i18n="nav.profile">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <aside class="toast-stack" aria-live="polite">
+    <div class="toast toast--info" role="status">
+      <span class="toast__icon" aria-hidden="true">✨</span>
+      <div class="toast__content">
+        <span class="toast__title" data-i18n="signup.toastTitle">Account creation in progress</span>
+        <span data-i18n="signup.toastBody">We are verifying your details. Please keep your phone handy.</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="modal-overlay" data-modal="terms" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="signupModalTitle">
+      <header class="modal__header">
+        <h2 class="modal__title" id="signupModalTitle" data-i18n="signup.modalTitle">Confirm your email address</h2>
+        <button class="button button--ghost button--icon" type="button" aria-label="Close" data-i18n="signup.modalClose">✖</button>
+      </header>
+      <div class="dialog">
+        <p data-i18n="signup.modalCopy">We sent a verification link to <strong>you@example.com</strong>. Open it to finish sign-up.</p>
+      </div>
+      <div class="modal__actions">
+        <button class="button button--ghost" type="button" data-i18n="signup.modalResend">Resend link</button>
+        <button class="button button--primary" type="button" data-i18n="signup.modalContinue">I have verified</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

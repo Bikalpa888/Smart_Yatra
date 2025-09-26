@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Service Alerts · Smart Tap Nepal</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+</head>
+<body data-page="service-alerts">
+  <div class="page">
+    <header class="page__header">
+      <h1 class="page__header-title" data-i18n="alerts.title">Service alerts & disruptions</h1>
+      <p class="page__header-subtitle" data-i18n="alerts.subtitle">Stay informed about route changes, strikes, and weather advisories</p>
+    </header>
+
+    <main class="page__content">
+      <section class="section section--flush">
+        <h2 class="section__title" data-i18n="alerts.activeTitle">Active alerts</h2>
+        <ul class="list" data-alerts-active>
+          <li class="list__item">
+            <div class="row">
+              <div>
+                <strong data-i18n="alerts.alert1">Rain disruption · Metro Line 2</strong>
+                <p class="text-muted" data-i18n="alerts.alert1Copy">Expect 15 min delays between Kalanki and Koteshwor.</p>
+              </div>
+              <span class="status status--warning" data-i18n="alerts.statusDelay">Delay</span>
+            </div>
+            <div class="chip-set">
+              <button class="chip" type="button" data-i18n="alerts.alert1Notify">Notify me</button>
+              <button class="chip" type="button" data-i18n="alerts.alert1Alternate">View alternate routes</button>
+            </div>
+          </li>
+          <li class="list__item">
+            <div class="row">
+              <div>
+                <strong data-i18n="alerts.alert2">Festival parade · Bus 3A reroute</strong>
+                <p class="text-muted" data-i18n="alerts.alert2Copy">Rerouted via Tripureshwor until 18:00.</p>
+              </div>
+              <span class="status status--warning" data-i18n="alerts.statusReroute">Reroute</span>
+            </div>
+          </li>
+        </ul>
+        <div class="skeleton-stack" aria-hidden="true">
+          <span class="skeleton skeleton--line"></span>
+          <span class="skeleton skeleton--line" style="width:70%;"></span>
+        </div>
+        <div class="empty" data-i18n="alerts.empty">All clear right now.</div>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title" data-i18n="alerts.scheduleTitle">Schedule notices</h2>
+        <ul class="list">
+          <li class="list__item">
+            <strong data-i18n="alerts.schedule1">Maintenance shutdown</strong>
+            <p class="text-muted" data-i18n="alerts.schedule1Copy">Metro Line 1 closed on Sunday 6–10 AM.</p>
+          </li>
+          <li class="list__item">
+            <strong data-i18n="alerts.schedule2">New express service</strong>
+            <p class="text-muted" data-i18n="alerts.schedule2Copy">Express Link 9 starts 1 Jestha.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title" data-i18n="alerts.preferencesTitle">Notification preferences</h2>
+        <div class="stack">
+          <label class="row row--wrap" for="alertsPush">
+            <span data-i18n="alerts.pushLabel">Push alerts</span>
+            <span class="toggle">
+              <input id="alertsPush" type="checkbox" checked />
+              <span class="toggle__handle"></span>
+            </span>
+          </label>
+          <label class="row row--wrap" for="alertsEmail">
+            <span data-i18n="alerts.emailLabel">Email summaries</span>
+            <span class="toggle">
+              <input id="alertsEmail" type="checkbox" />
+              <span class="toggle__handle"></span>
+            </span>
+          </label>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Primary">
+      <a class="bottom-nav__item" data-page="dashboard" href="dashboard_home.html">
+        <span class="icon" aria-hidden="true">🏠</span>
+        <span data-i18n="nav.home">Home</span>
+      </a>
+      <a class="bottom-nav__item" data-page="topup" href="top_up_recharge.html">
+        <span class="icon" aria-hidden="true">💰</span>
+        <span data-i18n="nav.topup">Top-up</span>
+      </a>
+      <a class="bottom-nav__item bottom-nav__item--highlight" data-page="tap" href="tap.html">
+        <span class="bottom-nav__highlight-circle">
+          <span class="icon" aria-hidden="true">📲</span>
+        </span>
+        <span data-i18n="nav.tap">Tap</span>
+      </a>
+      <a class="bottom-nav__item" data-page="trips" href="trip_history.html">
+        <span class="icon" aria-hidden="true">🧾</span>
+        <span data-i18n="nav.trips">Trips</span>
+      </a>
+      <a class="bottom-nav__item" data-page="profile" href="user_profile.html">
+        <span class="icon" aria-hidden="true">👤</span>
+        <span data-i18n="nav.profile">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <aside class="toast-stack" aria-live="polite">
+    <div class="toast toast--warning" role="status">
+      <span class="toast__icon" aria-hidden="true">🚧</span>
+      <div class="toast__content">
+        <span class="toast__title" data-i18n="alerts.toastTitle">Alert pinned</span>
+        <span data-i18n="alerts.toastBody">We will notify you before the parade reroute starts.</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="modal-overlay" data-modal="alerts-details" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="alertsModalTitle">
+      <header class="modal__header">
+        <h2 class="modal__title" id="alertsModalTitle" data-i18n="alerts.modalTitle">Alert details</h2>
+        <button class="button button--ghost button--icon" type="button" aria-label="Close" data-i18n="alerts.modalClose">✖</button>
+      </header>
+      <div class="dialog">
+        <p data-i18n="alerts.modalCopy">Metro Line 2 is experiencing minor delays due to heavy rain. Extra buses are on standby.</p>
+      </div>
+      <div class="modal__actions">
+        <button class="button button--ghost" type="button" data-i18n="alerts.modalDismiss">Dismiss</button>
+        <button class="button button--primary" type="button" data-i18n="alerts.modalShare">Share with friends</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

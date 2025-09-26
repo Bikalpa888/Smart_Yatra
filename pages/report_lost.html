@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Report Lost / Stolen Card · Smart Tap Nepal</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+</head>
+<body data-page="report-lost">
+  <div class="page">
+    <header class="page__header">
+      <h1 class="page__header-title">Report lost or stolen</h1>
+      <p class="page__header-subtitle">Lock cards instantly and get reissue guidance</p>
+    </header>
+
+    <main class="page__content">
+      <section class="card card--gradient">
+        <p style="margin:0;">Need to block everything right now?</p>
+        <button class="button button--primary" type="button" data-action="report-lost">Lock all cards immediately</button>
+        <p class="text-muted" style="margin:0;">Last reported: <span data-lost-timestamp>Never</span></p>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title">Next steps</h2>
+        <ol class="list">
+          <li class="list__item">Visit the nearest Smart Tap desk with government ID.</li>
+          <li class="list__item">Pick a new card or migrate to another NFC-enabled phone.</li>
+          <li class="list__item">Check your transactions page for any suspicious rides.</li>
+        </ol>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title">Need a statement?</h2>
+        <p class="text-muted">Email support with your Tap ID. We will share a stamped PDF for insurance claims.</p>
+        <a class="button button--ghost" href="support_help.html">Contact support</a>
+      </section>
+    </main>
+
+        <nav class="bottom-nav" aria-label="Primary">
+      <a class="bottom-nav__item" data-page="dashboard" href="dashboard_home.html">
+        <span class="icon" aria-hidden="true">🏠</span>
+        <span>Home</span>
+      </a>
+      <a class="bottom-nav__item" data-page="topup" href="top_up_recharge.html">
+        <span class="icon" aria-hidden="true">💰</span>
+        <span>Top-up</span>
+      </a>
+      <a class="bottom-nav__item bottom-nav__item--highlight" data-page="tap" href="tap.html">
+        <span class="bottom-nav__highlight-circle">
+          <span class="icon" aria-hidden="true">📲</span>
+        </span>
+        <span>Tap</span>
+      </a>
+      <a class="bottom-nav__item" data-page="trips" href="trip_history.html">
+        <span class="icon" aria-hidden="true">🧾</span>
+        <span>Trips</span>
+      </a>
+      <a class="bottom-nav__item" data-page="profile" href="user_profile.html">
+        <span class="icon" aria-hidden="true">👤</span>
+        <span>Profile</span>
+      </a>
+    </nav>
+  </div>
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

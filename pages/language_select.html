@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Select Language · Smart Tap Nepal</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+</head>
+<body data-page="language-select">
+  <div class="page">
+    <header class="page__header">
+      <h1 class="page__header-title" data-i18n="language.title">Choose your language</h1>
+      <p class="page__header-subtitle" data-i18n="language.subtitle">Switch effortlessly between English and नेपाली</p>
+    </header>
+
+    <main class="page__content">
+      <section class="section">
+        <h2 class="section__title" data-i18n="language.primary">Primary language</h2>
+        <div class="stack" data-language-options>
+          <label class="payment-option" for="languageEnglish">
+            <div class="payment-option__info">
+              <span class="icon" aria-hidden="true">🇬🇧</span>
+              <div>
+                <strong data-i18n="language.english">English</strong>
+                <p class="text-muted" data-i18n="language.englishCopy">Default interface language.</p>
+              </div>
+            </div>
+            <input id="languageEnglish" type="radio" name="language" value="en" checked />
+          </label>
+          <label class="payment-option" for="languageNepali">
+            <div class="payment-option__info">
+              <span class="icon" aria-hidden="true">🇳🇵</span>
+              <div>
+                <strong data-i18n="language.nepali">नेपाली</strong>
+                <p class="text-muted" data-i18n="language.nepaliCopy">नेपाली मा सबै फिचरहरू प्रयोग गर्नुहोस्।</p>
+              </div>
+            </div>
+            <input id="languageNepali" type="radio" name="language" value="ne" />
+          </label>
+        </div>
+        <div class="skeleton-stack" aria-hidden="true">
+          <span class="skeleton skeleton--line" style="width:60%;"></span>
+          <span class="skeleton skeleton--line" style="width:40%;"></span>
+        </div>
+        <button class="button button--primary" type="button" data-i18n="language.apply">Apply language</button>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title" data-i18n="language.accessibility">Accessibility</h2>
+        <div class="stack">
+          <label class="row" for="languageAuto">
+            <span data-i18n="language.auto">Match device language</span>
+            <span class="toggle">
+              <input id="languageAuto" type="checkbox" />
+              <span class="toggle__handle"></span>
+            </span>
+          </label>
+          <label class="row" for="languageRomanized">
+            <span data-i18n="language.romanized">Show रोमानीकृत Nepali labels</span>
+            <span class="toggle">
+              <input id="languageRomanized" type="checkbox" />
+              <span class="toggle__handle"></span>
+            </span>
+          </label>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title" data-i18n="language.preview">Preview</h2>
+        <div class="card" data-i18n="language.previewCard">
+          <strong data-i18n="language.previewTitle">Dashboard snapshot</strong>
+          <p data-i18n="language.previewCopy">Tap to see how navigation labels will appear.</p>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Primary">
+      <a class="bottom-nav__item" data-page="dashboard" href="dashboard_home.html">
+        <span class="icon" aria-hidden="true">🏠</span>
+        <span data-i18n="nav.home">Home</span>
+      </a>
+      <a class="bottom-nav__item" data-page="topup" href="top_up_recharge.html">
+        <span class="icon" aria-hidden="true">💰</span>
+        <span data-i18n="nav.topup">Top-up</span>
+      </a>
+      <a class="bottom-nav__item bottom-nav__item--highlight" data-page="tap" href="tap.html">
+        <span class="bottom-nav__highlight-circle">
+          <span class="icon" aria-hidden="true">📲</span>
+        </span>
+        <span data-i18n="nav.tap">Tap</span>
+      </a>
+      <a class="bottom-nav__item" data-page="trips" href="trip_history.html">
+        <span class="icon" aria-hidden="true">🧾</span>
+        <span data-i18n="nav.trips">Trips</span>
+      </a>
+      <a class="bottom-nav__item" data-page="profile" href="user_profile.html">
+        <span class="icon" aria-hidden="true">👤</span>
+        <span data-i18n="nav.profile">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <aside class="toast-stack" aria-live="polite">
+    <div class="toast toast--success" role="status">
+      <span class="toast__icon" aria-hidden="true">🌐</span>
+      <div class="toast__content">
+        <span class="toast__title" data-i18n="language.toastTitle">Language updated</span>
+        <span data-i18n="language.toastBody">Restart the app to see all changes.</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="modal-overlay" data-modal="language-confirm" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="languageModalTitle">
+      <header class="modal__header">
+        <h2 class="modal__title" id="languageModalTitle" data-i18n="language.modalTitle">Switch language?</h2>
+        <button class="button button--ghost button--icon" type="button" aria-label="Close" data-i18n="language.modalClose">✖</button>
+      </header>
+      <div class="dialog">
+        <p data-i18n="language.modalCopy">We will reload interface strings into नेपाली.</p>
+      </div>
+      <div class="modal__actions">
+        <button class="button button--ghost" type="button" data-i18n="language.modalCancel">Stay in English</button>
+        <button class="button button--primary" type="button" data-i18n="language.modalConfirm">Switch now</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fare Calculator · Smart Tap Nepal</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+</head>
+<body data-page="fare-calculator">
+  <div class="page">
+    <header class="page__header">
+      <h1 class="page__header-title">Fare & Route preview</h1>
+      <p class="page__header-subtitle">Estimate your trip before tapping in</p>
+    </header>
+
+    <main class="page__content">
+      <section class="section">
+        <h2 class="section__title">Plan trip</h2>
+        <form class="stack" data-fare-form>
+          <div class="input-group">
+            <label for="origin">Origin stop</label>
+            <input id="origin" name="origin" type="text" placeholder="Gongabu" required />
+          </div>
+          <div class="input-group">
+            <label for="destination">Destination stop</label>
+            <input id="destination" name="destination" type="text" placeholder="Jawalakhel" required />
+          </div>
+          <div class="input-group">
+            <label for="mode">Mode</label>
+            <select id="mode" name="mode">
+              <option value="bus">City Bus</option>
+              <option value="metro">Metro/Rapid</option>
+              <option value="feeder">Feeder shuttle</option>
+            </select>
+          </div>
+          <button class="button button--primary" type="submit">Estimate fare</button>
+        </form>
+      </section>
+
+      <section class="section" data-fare-result>
+        <p class="text-muted">Enter details to see the route overview and fare.</p>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title">Popular routes</h2>
+        <div class="grid grid--two">
+          <div class="card card--action">
+            <strong>Kathmandu Ring</strong>
+            <span class="badge badge-blue">Frequent</span>
+            <p class="text-muted">Best during peak traffic. Runs every 6 minutes.</p>
+          </div>
+          <div class="card card--action">
+            <strong>Bhaktapur Cultural</strong>
+            <span class="badge badge-green">Scenic</span>
+            <p class="text-muted">Stops near heritage sites and markets.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+        <nav class="bottom-nav" aria-label="Primary">
+      <a class="bottom-nav__item" data-page="dashboard" href="dashboard_home.html">
+        <span class="icon" aria-hidden="true">🏠</span>
+        <span>Home</span>
+      </a>
+      <a class="bottom-nav__item" data-page="topup" href="top_up_recharge.html">
+        <span class="icon" aria-hidden="true">💰</span>
+        <span>Top-up</span>
+      </a>
+      <a class="bottom-nav__item bottom-nav__item--highlight" data-page="tap" href="tap.html">
+        <span class="bottom-nav__highlight-circle">
+          <span class="icon" aria-hidden="true">📲</span>
+        </span>
+        <span>Tap</span>
+      </a>
+      <a class="bottom-nav__item" data-page="trips" href="trip_history.html">
+        <span class="icon" aria-hidden="true">🧾</span>
+        <span>Trips</span>
+      </a>
+      <a class="bottom-nav__item" data-page="profile" href="user_profile.html">
+        <span class="icon" aria-hidden="true">👤</span>
+        <span>Profile</span>
+      </a>
+    </nav>
+  </div>
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

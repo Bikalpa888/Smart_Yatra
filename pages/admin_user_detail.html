@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>User Detail · Smart Tap Nepal</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+</head>
+<body data-page="admin-user-detail">
+  <div class="page">
+    <header class="page__header">
+      <h1 class="page__header-title" data-i18n="adminUserDetail.title">User profile</h1>
+      <p class="page__header-subtitle" data-i18n="adminUserDetail.subtitle">Manage account state, cards, passes, and compliance</p>
+    </header>
+
+    <main class="page__content">
+      <section class="card card--gradient" data-tilt="true">
+        <strong data-i18n="adminUserDetail.name">Sajina Lama</strong>
+        <p data-i18n="adminUserDetail.email">sajina@example.com · Tap ID ST-239822</p>
+        <div class="quick-actions">
+          <button class="button button--primary" type="button" data-i18n="adminUserDetail.resetPassword">Send reset link</button>
+          <button class="button button--ghost" type="button" data-i18n="adminUserDetail.deactivate">Deactivate</button>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title" data-i18n="adminUserDetail.cardsTitle">Cards</h2>
+        <ul class="list">
+          <li class="list__item">
+            <div class="row">
+              <div>
+                <strong data-i18n="adminUserDetail.card1">Virtual card · ••2345</strong>
+                <p class="text-muted" data-i18n="adminUserDetail.card1Copy">Balance NPR 820</p>
+              </div>
+              <span class="status status--success" data-i18n="adminUserDetail.cardActive">Active</span>
+            </div>
+          </li>
+          <li class="list__item">
+            <div class="row">
+              <div>
+                <strong data-i18n="adminUserDetail.card2">Physical card · ••9912</strong>
+                <p class="text-muted" data-i18n="adminUserDetail.card2Copy">Balance NPR 120</p>
+              </div>
+              <span class="status status--warning" data-i18n="adminUserDetail.cardLocked">Locked</span>
+            </div>
+          </li>
+        </ul>
+        <div class="empty" data-i18n="adminUserDetail.cardsEmpty">No cards assigned.</div>
+      </section>
+
+      <section class="section section--flush">
+        <h2 class="section__title" data-i18n="adminUserDetail.activityTitle">Recent activity</h2>
+        <ul class="list">
+          <li class="list__item">
+            <strong data-i18n="adminUserDetail.activity1">Top-up NPR 500</strong>
+            <p class="text-muted" data-i18n="adminUserDetail.activity1Copy">Completed via eSewa · 2 hours ago</p>
+          </li>
+          <li class="list__item">
+            <strong data-i18n="adminUserDetail.activity2">Trip dispute submitted</strong>
+            <p class="text-muted" data-i18n="adminUserDetail.activity2Copy">Awaiting review</p>
+          </li>
+        </ul>
+        <div class="empty" data-i18n="adminUserDetail.activityEmpty">No activity in last 7 days.</div>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title" data-i18n="adminUserDetail.actionsTitle">Admin actions</h2>
+        <div class="grid grid--two">
+          <button class="button button--ghost" type="button" data-i18n="adminUserDetail.credit">Credit adjustment</button>
+          <button class="button button--ghost" type="button" data-i18n="adminUserDetail.notes">Add internal note</button>
+        </div>
+        <div class="skeleton-stack" aria-hidden="true" style="margin-top:1rem;">
+          <span class="skeleton skeleton--line" style="width:80%;"></span>
+          <span class="skeleton skeleton--line" style="width:40%;"></span>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Primary">
+      <a class="bottom-nav__item" data-page="dashboard" href="dashboard_home.html">
+        <span class="icon" aria-hidden="true">🏠</span>
+        <span data-i18n="nav.home">Home</span>
+      </a>
+      <a class="bottom-nav__item" data-page="topup" href="top_up_recharge.html">
+        <span class="icon" aria-hidden="true">💰</span>
+        <span data-i18n="nav.topup">Top-up</span>
+      </a>
+      <a class="bottom-nav__item bottom-nav__item--highlight" data-page="tap" href="tap.html">
+        <span class="bottom-nav__highlight-circle">
+          <span class="icon" aria-hidden="true">📲</span>
+        </span>
+        <span data-i18n="nav.tap">Tap</span>
+      </a>
+      <a class="bottom-nav__item" data-page="trips" href="trip_history.html">
+        <span class="icon" aria-hidden="true">🧾</span>
+        <span data-i18n="nav.trips">Trips</span>
+      </a>
+      <a class="bottom-nav__item" data-page="profile" href="user_profile.html">
+        <span class="icon" aria-hidden="true">👤</span>
+        <span data-i18n="nav.profile">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <aside class="toast-stack" aria-live="polite">
+    <div class="toast toast--info" role="status">
+      <span class="toast__icon" aria-hidden="true">🧾</span>
+      <div class="toast__content">
+        <span class="toast__title" data-i18n="adminUserDetail.toastTitle">Audit log updated</span>
+        <span data-i18n="adminUserDetail.toastBody">All admin actions recorded for compliance.</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="modal-overlay" data-modal="adminUserDetailNote" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="adminUserDetailModalTitle">
+      <header class="modal__header">
+        <h2 class="modal__title" id="adminUserDetailModalTitle" data-i18n="adminUserDetail.modalTitle">Add internal note</h2>
+        <button class="button button--ghost button--icon" type="button" aria-label="Close" data-i18n="adminUserDetail.modalClose">✖</button>
+      </header>
+      <div class="dialog">
+        <div class="input-group">
+          <label for="adminUserDetailNote" data-i18n="adminUserDetail.modalLabel">Note</label>
+          <textarea id="adminUserDetailNote" rows="3"></textarea>
+        </div>
+      </div>
+      <div class="modal__actions">
+        <button class="button button--ghost" type="button" data-i18n="adminUserDetail.modalCancel">Cancel</button>
+        <button class="button button--primary" type="button" data-i18n="adminUserDetail.modalConfirm">Save note</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

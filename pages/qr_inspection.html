@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inspection QR · Smart Tap Nepal</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+  <style>
+    body, .page {
+      background: linear-gradient(145deg, var(--grad-1), var(--grad-2));
+      color: white;
+    }
+    .page__content {
+      padding-top: 2rem;
+    }
+    .qr-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      align-items: center;
+    }
+  </style>
+</head>
+<body data-page="qr-inspection">
+  <div class="page">
+    <main class="page__content" style="justify-content:center;">
+      <div class="qr-shell">
+        <div class="qr-box" style="background: rgba(255,255,255,0.15); box-shadow:none;">
+          <canvas data-qr-canvas width="220" height="220" aria-label="Inspection QR"></canvas>
+        </div>
+        <div class="countdown" data-qr-countdown>30s</div>
+        <p style="max-width:24ch; text-align:center;">Show this code to inspectors. It refreshes every 30 seconds even when offline.</p>
+        <p class="text-muted" data-qr-code style="color:rgba(255,255,255,0.82);">NTC-8342</p>
+        <button class="button button--primary" type="button" data-qr-refresh>Refresh now</button>
+        <a class="button button--ghost" href="tap.html">Back to tap</a>
+      </div>
+    </main>
+        <nav class="bottom-nav" aria-label="Primary">
+      <a class="bottom-nav__item" data-page="dashboard" href="dashboard_home.html">
+        <span class="icon" aria-hidden="true">🏠</span>
+        <span>Home</span>
+      </a>
+      <a class="bottom-nav__item" data-page="topup" href="top_up_recharge.html">
+        <span class="icon" aria-hidden="true">💰</span>
+        <span>Top-up</span>
+      </a>
+      <a class="bottom-nav__item bottom-nav__item--highlight" data-page="tap" href="tap.html">
+        <span class="bottom-nav__highlight-circle">
+          <span class="icon" aria-hidden="true">📲</span>
+        </span>
+        <span>Tap</span>
+      </a>
+      <a class="bottom-nav__item" data-page="trips" href="trip_history.html">
+        <span class="icon" aria-hidden="true">🧾</span>
+        <span>Trips</span>
+      </a>
+      <a class="bottom-nav__item" data-page="profile" href="user_profile.html">
+        <span class="icon" aria-hidden="true">👤</span>
+        <span>Profile</span>
+      </a>
+    </nav>
+  </div>
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

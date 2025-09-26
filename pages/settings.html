@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Settings · Smart Tap Nepal</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+</head>
+<body data-page="settings">
+  <div class="page">
+    <header class="page__header">
+      <h1 class="page__header-title">Settings</h1>
+      <p class="page__header-subtitle">Personalise themes, language, and accessibility</p>
+    </header>
+
+    <main class="page__content">
+      <section class="section">
+        <h2 class="section__title">Themes</h2>
+        <div class="input-group">
+          <label for="themeSelect">Color theme</label>
+          <select id="themeSelect" data-theme-select>
+            <option value="theme-vibrant">Vibrant</option>
+            <option value="theme-dark">Dark</option>
+            <option value="theme-high-contrast">High Contrast</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title">Language</h2>
+        <div class="input-group">
+          <label for="language">Preferred language</label>
+          <select id="language" data-language-toggle>
+            <option value="en">English</option>
+            <option value="ne">नेपाली (Nepali)</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title">Accessibility</h2>
+        <label class="row" style="justify-content:flex-start; gap:0.75rem;">
+          <span class="toggle">
+            <input type="checkbox" data-motion-toggle />
+            <span class="toggle__handle"></span>
+          </span>
+          <span>Prefer reduced motion</span>
+        </label>
+        <p class="text-muted">When enabled we’ll disable animations in the app.</p>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title">More controls</h2>
+        <div class="grid grid--two">
+          <a class="card card--action" href="security_controls.html">
+            <strong>Security controls</strong>
+            <p class="text-muted">Manage passcodes, biometrics, and trusted devices.</p>
+          </a>
+          <a class="card card--action" href="legal_about.html">
+            <strong>Legal & About</strong>
+            <p class="text-muted">Review Terms of Service and privacy notices.</p>
+          </a>
+        </div>
+      </section>
+    </main>
+
+        <nav class="bottom-nav" aria-label="Primary">
+      <a class="bottom-nav__item" data-page="dashboard" href="dashboard_home.html">
+        <span class="icon" aria-hidden="true">🏠</span>
+        <span>Home</span>
+      </a>
+      <a class="bottom-nav__item" data-page="topup" href="top_up_recharge.html">
+        <span class="icon" aria-hidden="true">💰</span>
+        <span>Top-up</span>
+      </a>
+      <a class="bottom-nav__item bottom-nav__item--highlight" data-page="tap" href="tap.html">
+        <span class="bottom-nav__highlight-circle">
+          <span class="icon" aria-hidden="true">📲</span>
+        </span>
+        <span>Tap</span>
+      </a>
+      <a class="bottom-nav__item" data-page="trips" href="trip_history.html">
+        <span class="icon" aria-hidden="true">🧾</span>
+        <span>Trips</span>
+      </a>
+      <a class="bottom-nav__item" data-page="profile" href="user_profile.html">
+        <span class="icon" aria-hidden="true">👤</span>
+        <span>Profile</span>
+      </a>
+    </nav>
+  </div>
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

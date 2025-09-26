@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Maintenance · Smart Tap Nepal</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+</head>
+<body data-page="maintenance">
+  <div class="page">
+    <header class="page__header">
+      <h1 class="page__header-title" data-i18n="maintenance.title">Scheduled maintenance</h1>
+      <p class="page__header-subtitle" data-i18n="maintenance.subtitle">Smart Tap Nepal will be back shortly</p>
+    </header>
+
+    <main class="page__content">
+      <section class="card card--gradient" data-tilt="true">
+        <strong data-i18n="maintenance.window">Downtime: 02:00–04:00 NST</strong>
+        <p data-i18n="maintenance.message">We are upgrading our systems for faster top-ups and taps.</p>
+        <div class="quick-actions">
+          <button class="button button--primary" type="button" data-i18n="maintenance.refresh">Try again</button>
+          <a class="button button--ghost" href="offline.html" data-i18n="maintenance.offline">Offline tips</a>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title" data-i18n="maintenance.status">Status</h2>
+        <div class="timeline">
+          <div class="timeline__item">
+            <span class="timeline__marker"></span>
+            <div>
+              <strong data-i18n="maintenance.step1">Systems down</strong>
+              <p class="text-muted" data-i18n="maintenance.step1Copy">Taps continue to work offline.</p>
+            </div>
+          </div>
+          <div class="timeline__item">
+            <span class="timeline__marker"></span>
+            <div>
+              <strong data-i18n="maintenance.step2">Updates rolling out</strong>
+              <p class="text-muted" data-i18n="maintenance.step2Copy">Expect new features after restart.</p>
+            </div>
+          </div>
+        </div>
+        <div class="skeleton-stack" aria-hidden="true">
+          <span class="skeleton skeleton--line"></span>
+          <span class="skeleton skeleton--line" style="width:60%;"></span>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title" data-i18n="maintenance.contact">Need a hand?</h2>
+        <p data-i18n="maintenance.contactCopy">Contact support@smarttapnepal.com or call +977-1-555-1234.</p>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Primary">
+      <a class="bottom-nav__item" data-page="dashboard" href="dashboard_home.html">
+        <span class="icon" aria-hidden="true">🏠</span>
+        <span data-i18n="nav.home">Home</span>
+      </a>
+      <a class="bottom-nav__item" data-page="topup" href="top_up_recharge.html">
+        <span class="icon" aria-hidden="true">💰</span>
+        <span data-i18n="nav.topup">Top-up</span>
+      </a>
+      <a class="bottom-nav__item bottom-nav__item--highlight" data-page="tap" href="tap.html">
+        <span class="bottom-nav__highlight-circle">
+          <span class="icon" aria-hidden="true">📲</span>
+        </span>
+        <span data-i18n="nav.tap">Tap</span>
+      </a>
+      <a class="bottom-nav__item" data-page="trips" href="trip_history.html">
+        <span class="icon" aria-hidden="true">🧾</span>
+        <span data-i18n="nav.trips">Trips</span>
+      </a>
+      <a class="bottom-nav__item" data-page="profile" href="user_profile.html">
+        <span class="icon" aria-hidden="true">👤</span>
+        <span data-i18n="nav.profile">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <aside class="toast-stack" aria-live="polite">
+    <div class="toast toast--info" role="status">
+      <span class="toast__icon" aria-hidden="true">🛠️</span>
+      <div class="toast__content">
+        <span class="toast__title" data-i18n="maintenance.toastTitle">Maintenance in progress</span>
+        <span data-i18n="maintenance.toastBody">We will notify you when systems are back online.</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="modal-overlay" data-modal="maintenance-update" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="maintenanceModalTitle">
+      <header class="modal__header">
+        <h2 class="modal__title" id="maintenanceModalTitle" data-i18n="maintenance.modalTitle">Receive email updates?</h2>
+        <button class="button button--ghost button--icon" type="button" aria-label="Close" data-i18n="maintenance.modalClose">✖</button>
+      </header>
+      <div class="dialog">
+        <div class="input-group">
+          <label for="maintenanceEmail" data-i18n="maintenance.modalLabel">Email</label>
+          <input id="maintenanceEmail" type="email" placeholder="you@example.com" />
+        </div>
+      </div>
+      <div class="modal__actions">
+        <button class="button button--ghost" type="button" data-i18n="maintenance.modalCancel">Skip</button>
+        <button class="button button--primary" type="button" data-i18n="maintenance.modalConfirm">Notify me</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

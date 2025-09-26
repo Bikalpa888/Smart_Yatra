@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Users · Smart Tap Nepal</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+</head>
+<body data-page="admin-users">
+  <div class="page">
+    <header class="page__header">
+      <h1 class="page__header-title" data-i18n="adminUsers.title">User directory</h1>
+      <p class="page__header-subtitle" data-i18n="adminUsers.subtitle">Search, filter, and manage Smart Tap users</p>
+    </header>
+
+    <main class="page__content">
+      <section class="section">
+        <h2 class="section__title" data-i18n="adminUsers.filtersTitle">Filters</h2>
+        <form class="stack" data-form-admin-users>
+          <div class="input-group" data-state="error">
+            <label for="adminUsersSearch" data-i18n="adminUsers.searchLabel">Search users</label>
+            <input id="adminUsersSearch" type="text" placeholder="Name, email, Tap ID" required />
+            <p class="input-group__error" data-i18n="adminUsers.searchError">Enter at least 3 characters.</p>
+          </div>
+          <div class="chip-set">
+            <button class="chip" type="button" data-i18n="adminUsers.filterAll">All</button>
+            <button class="chip" type="button" data-i18n="adminUsers.filterKyc">Pending KYC</button>
+            <button class="chip" type="button" data-i18n="adminUsers.filterFlagged">Flagged</button>
+          </div>
+          <div class="skeleton-stack" aria-hidden="true">
+            <span class="skeleton skeleton--line" style="width:70%;"></span>
+            <span class="skeleton skeleton--line" style="width:40%;"></span>
+          </div>
+        </form>
+      </section>
+
+      <section class="section section--flush">
+        <h2 class="section__title" data-i18n="adminUsers.tableTitle">Users</h2>
+        <div class="table-wrapper">
+          <table class="table">
+            <thead>
+              <tr>
+                <th data-i18n="adminUsers.colName">Name</th>
+                <th data-i18n="adminUsers.colEmail">Email</th>
+                <th data-i18n="adminUsers.colStatus">Status</th>
+                <th data-i18n="adminUsers.colActions">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="adminUsers.row1Name">Sajina Lama</td>
+                <td data-i18n="adminUsers.row1Email">sajina@example.com</td>
+                <td><span class="status status--success" data-i18n="adminUsers.statusActive">Active</span></td>
+                <td>
+                  <div class="chip-set">
+                    <a class="chip" href="admin_user_detail.html" data-i18n="adminUsers.view">View</a>
+                    <button class="chip" type="button" data-i18n="adminUsers.suspend">Suspend</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td data-i18n="adminUsers.row2Name">Ramesh Thapa</td>
+                <td data-i18n="adminUsers.row2Email">ramesh@example.com</td>
+                <td><span class="status status--warning" data-i18n="adminUsers.statusReview">Review</span></td>
+                <td>
+                  <div class="chip-set">
+                    <button class="chip" type="button" data-i18n="adminUsers.reactivate">Reactivate</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="empty" data-i18n="adminUsers.empty">No users match this filter.</div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Primary">
+      <a class="bottom-nav__item" data-page="dashboard" href="dashboard_home.html">
+        <span class="icon" aria-hidden="true">🏠</span>
+        <span data-i18n="nav.home">Home</span>
+      </a>
+      <a class="bottom-nav__item" data-page="topup" href="top_up_recharge.html">
+        <span class="icon" aria-hidden="true">💰</span>
+        <span data-i18n="nav.topup">Top-up</span>
+      </a>
+      <a class="bottom-nav__item bottom-nav__item--highlight" data-page="tap" href="tap.html">
+        <span class="bottom-nav__highlight-circle">
+          <span class="icon" aria-hidden="true">📲</span>
+        </span>
+        <span data-i18n="nav.tap">Tap</span>
+      </a>
+      <a class="bottom-nav__item" data-page="trips" href="trip_history.html">
+        <span class="icon" aria-hidden="true">🧾</span>
+        <span data-i18n="nav.trips">Trips</span>
+      </a>
+      <a class="bottom-nav__item" data-page="profile" href="user_profile.html">
+        <span class="icon" aria-hidden="true">👤</span>
+        <span data-i18n="nav.profile">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <aside class="toast-stack" aria-live="polite">
+    <div class="toast toast--info" role="status">
+      <span class="toast__icon" aria-hidden="true">👥</span>
+      <div class="toast__content">
+        <span class="toast__title" data-i18n="adminUsers.toastTitle">Directory refreshed</span>
+        <span data-i18n="adminUsers.toastBody">Showing latest 50 users.</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="modal-overlay" data-modal="adminUsersSuspend" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="adminUsersModalTitle">
+      <header class="modal__header">
+        <h2 class="modal__title" id="adminUsersModalTitle" data-i18n="adminUsers.modalTitle">Suspend user?</h2>
+        <button class="button button--ghost button--icon" type="button" aria-label="Close" data-i18n="adminUsers.modalClose">✖</button>
+      </header>
+      <div class="dialog">
+        <div class="input-group">
+          <label for="adminUsersSuspendReason" data-i18n="adminUsers.modalLabel">Reason</label>
+          <textarea id="adminUsersSuspendReason" rows="3"></textarea>
+        </div>
+      </div>
+      <div class="modal__actions">
+        <button class="button button--ghost" type="button" data-i18n="adminUsers.modalCancel">Cancel</button>
+        <button class="button button--primary" type="button" data-i18n="adminUsers.modalConfirm">Suspend</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Empty States · Smart Tap Nepal</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+</head>
+<body data-page="empty-states">
+  <div class="page">
+    <header class="page__header">
+      <h1 class="page__header-title" data-i18n="empty.title">Empty state patterns</h1>
+      <p class="page__header-subtitle" data-i18n="empty.subtitle">Use these reusable blocks when there’s nothing to show</p>
+    </header>
+
+    <main class="page__content">
+      <section class="section" data-i18n="empty.listsTitle">
+        <h2 class="section__title" data-i18n="empty.listHeading">List placeholder</h2>
+        <div class="empty" data-i18n="empty.listCopy">No data yet. Once activity appears, it will show up here.</div>
+      </section>
+
+      <section class="section" data-i18n="empty.tableTitle">
+        <h2 class="section__title" data-i18n="empty.tableHeading">Table placeholder</h2>
+        <div class="skeleton-stack" aria-hidden="true">
+          <span class="skeleton skeleton--line"></span>
+          <span class="skeleton skeleton--line"></span>
+          <span class="skeleton skeleton--line"></span>
+        </div>
+        <div class="empty" data-i18n="empty.tableCopy">No records found for this filter.</div>
+      </section>
+
+      <section class="section" data-i18n="empty.actionsTitle">
+        <h2 class="section__title" data-i18n="empty.actionsHeading">Action needed</h2>
+        <div class="card">
+          <p data-i18n="empty.actionsCopy">Encourage users to take the next step. Pair with a primary CTA and a secondary link.</p>
+          <div class="quick-actions">
+            <button class="button button--primary" type="button" data-i18n="empty.primary">Create item</button>
+            <button class="button button--ghost" type="button" data-i18n="empty.secondary">Learn more</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Primary">
+      <a class="bottom-nav__item" data-page="dashboard" href="dashboard_home.html">
+        <span class="icon" aria-hidden="true">🏠</span>
+        <span data-i18n="nav.home">Home</span>
+      </a>
+      <a class="bottom-nav__item" data-page="topup" href="top_up_recharge.html">
+        <span class="icon" aria-hidden="true">💰</span>
+        <span data-i18n="nav.topup">Top-up</span>
+      </a>
+      <a class="bottom-nav__item bottom-nav__item--highlight" data-page="tap" href="tap.html">
+        <span class="bottom-nav__highlight-circle">
+          <span class="icon" aria-hidden="true">📲</span>
+        </span>
+        <span data-i18n="nav.tap">Tap</span>
+      </a>
+      <a class="bottom-nav__item" data-page="trips" href="trip_history.html">
+        <span class="icon" aria-hidden="true">🧾</span>
+        <span data-i18n="nav.trips">Trips</span>
+      </a>
+      <a class="bottom-nav__item" data-page="profile" href="user_profile.html">
+        <span class="icon" aria-hidden="true">👤</span>
+        <span data-i18n="nav.profile">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <aside class="toast-stack" aria-live="polite">
+    <div class="toast toast--info" role="status">
+      <span class="toast__icon" aria-hidden="true">📦</span>
+      <div class="toast__content">
+        <span class="toast__title" data-i18n="empty.toastTitle">Empty state library</span>
+        <span data-i18n="empty.toastBody">Use these patterns consistently across the app.</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="modal-overlay" data-modal="empty-guide" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="emptyModalTitle">
+      <header class="modal__header">
+        <h2 class="modal__title" id="emptyModalTitle" data-i18n="empty.modalTitle">Usage guidelines</h2>
+        <button class="button button--ghost button--icon" type="button" aria-label="Close" data-i18n="empty.modalClose">✖</button>
+      </header>
+      <div class="dialog">
+        <p data-i18n="empty.modalCopy">Pair empty states with gentle illustrations, clear copy, and a next step.</p>
+      </div>
+      <div class="modal__actions">
+        <button class="button button--ghost" type="button" data-i18n="empty.modalCancel">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

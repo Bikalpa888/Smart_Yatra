@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Routes · Smart Tap Nepal</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+</head>
+<body data-page="admin-routes">
+  <div class="page">
+    <header class="page__header">
+      <h1 class="page__header-title" data-i18n="adminRoutes.title">Route management</h1>
+      <p class="page__header-subtitle" data-i18n="adminRoutes.subtitle">Plan, edit, and publish route schedules</p>
+    </header>
+
+    <main class="page__content">
+      <section class="section">
+        <h2 class="section__title" data-i18n="adminRoutes.searchTitle">Search routes</h2>
+        <form class="stack" data-form-admin-routes>
+          <div class="input-group" data-state="error">
+            <label for="adminRoutesSearch" data-i18n="adminRoutes.searchLabel">Route name or code</label>
+            <input id="adminRoutesSearch" type="text" placeholder="Express 3A" required />
+            <p class="input-group__error" data-i18n="adminRoutes.searchError">Enter at least 2 characters.</p>
+          </div>
+          <div class="chip-set">
+            <button class="chip" type="button" data-i18n="adminRoutes.filterMetro">Metro</button>
+            <button class="chip" type="button" data-i18n="adminRoutes.filterBus">Bus</button>
+            <button class="chip" type="button" data-i18n="adminRoutes.filterShuttle">Shuttle</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="section section--flush">
+        <h2 class="section__title" data-i18n="adminRoutes.listTitle">Routes</h2>
+        <ul class="list">
+          <li class="list__item">
+            <div class="row">
+              <div>
+                <strong data-i18n="adminRoutes.route1">Express 3A</strong>
+                <p class="text-muted" data-i18n="adminRoutes.route1Copy">Ratnapark → Jawalakhel · Headway 10 min</p>
+              </div>
+              <div class="chip-set">
+                <button class="chip" type="button" data-i18n="adminRoutes.edit">Edit</button>
+                <button class="chip" type="button" data-i18n="adminRoutes.publish">Publish</button>
+              </div>
+            </div>
+          </li>
+          <li class="list__item">
+            <div class="row">
+              <div>
+                <strong data-i18n="adminRoutes.route2">Metro Line 2</strong>
+                <p class="text-muted" data-i18n="adminRoutes.route2Copy">Koteshwor → Kalanki · Headway 6 min</p>
+              </div>
+              <div class="chip-set">
+                <button class="chip" type="button" data-i18n="adminRoutes.edit">Edit</button>
+              </div>
+            </div>
+          </li>
+        </ul>
+        <div class="empty" data-i18n="adminRoutes.empty">No routes found.</div>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title" data-i18n="adminRoutes.mapTitle">Coverage map</h2>
+        <div class="skeleton" style="height:200px;"></div>
+        <p class="text-muted" data-i18n="adminRoutes.mapCopy">Interactive map loading… overlay shows current service alerts.</p>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Primary">
+      <a class="bottom-nav__item" data-page="dashboard" href="dashboard_home.html">
+        <span class="icon" aria-hidden="true">🏠</span>
+        <span data-i18n="nav.home">Home</span>
+      </a>
+      <a class="bottom-nav__item" data-page="topup" href="top_up_recharge.html">
+        <span class="icon" aria-hidden="true">💰</span>
+        <span data-i18n="nav.topup">Top-up</span>
+      </a>
+      <a class="bottom-nav__item bottom-nav__item--highlight" data-page="tap" href="tap.html">
+        <span class="bottom-nav__highlight-circle">
+          <span class="icon" aria-hidden="true">📲</span>
+        </span>
+        <span data-i18n="nav.tap">Tap</span>
+      </a>
+      <a class="bottom-nav__item" data-page="trips" href="trip_history.html">
+        <span class="icon" aria-hidden="true">🧾</span>
+        <span data-i18n="nav.trips">Trips</span>
+      </a>
+      <a class="bottom-nav__item" data-page="profile" href="user_profile.html">
+        <span class="icon" aria-hidden="true">👤</span>
+        <span data-i18n="nav.profile">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <aside class="toast-stack" aria-live="polite">
+    <div class="toast toast--info" role="status">
+      <span class="toast__icon" aria-hidden="true">🗺️</span>
+      <div class="toast__content">
+        <span class="toast__title" data-i18n="adminRoutes.toastTitle">Routes synced</span>
+        <span data-i18n="adminRoutes.toastBody">GTFS feed updated successfully.</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="modal-overlay" data-modal="adminRoutesEdit" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="adminRoutesModalTitle">
+      <header class="modal__header">
+        <h2 class="modal__title" id="adminRoutesModalTitle" data-i18n="adminRoutes.modalTitle">Edit route details</h2>
+        <button class="button button--ghost button--icon" type="button" aria-label="Close" data-i18n="adminRoutes.modalClose">✖</button>
+      </header>
+      <div class="dialog">
+        <div class="input-group">
+          <label for="adminRoutesHeadway" data-i18n="adminRoutes.modalLabel">Headway (minutes)</label>
+          <input id="adminRoutesHeadway" type="number" min="1" value="10" />
+        </div>
+      </div>
+      <div class="modal__actions">
+        <button class="button button--ghost" type="button" data-i18n="adminRoutes.modalCancel">Cancel</button>
+        <button class="button button--primary" type="button" data-i18n="adminRoutes.modalSave">Save changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

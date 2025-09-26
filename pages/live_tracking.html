@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-i18n="liveTracking.title">Live Tracking · Smart Tap Nepal</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-o9N1j7kCz7kGgZHYGAkM7MBBwPp1p1kNnso98H3mj6k=" crossorigin="" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+</head>
+<body data-page="live-tracking">
+  <div class="page">
+    <header class="page__header">
+      <div class="row">
+        <a class="button button--ghost" href="dashboard_home.html" aria-label="Back to dashboard" data-i18n="liveTracking.back">←</a>
+        <div>
+          <h1 class="page__header-title" data-i18n="liveTracking.heading">Live Tracking</h1>
+          <p class="page__header-subtitle" data-i18n="liveTracking.subheading">Ring Road Express · Service 3A</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="page__content" style="gap:1.25rem;">
+      <div class="alert alert--warning" data-offline-banner hidden>
+        <strong data-i18n="liveTracking.offlineTitle">Connection status</strong>
+        <p><span data-offline-copy data-i18n="liveTracking.offlineCopy">Checking network…</span> · <span data-last-updated>—</span></p>
+      </div>
+
+      <section class="section section--flush live-map" aria-label="Map">
+        <div id="liveMap" class="live-map__canvas" role="img" aria-live="polite"></div>
+        <div class="live-map__controls">
+          <button class="button button--icon" data-action="focus-bus" aria-label="Recenter on bus">🚌</button>
+          <button class="button button--icon" data-action="focus-me" aria-label="Recenter on me">📍</button>
+          <button class="button button--icon" data-action="fit-route" aria-label="Fit entire route">🗺️</button>
+        </div>
+        <div class="live-map__skeleton" data-feed-skeleton>
+          <span class="skeleton skeleton--line"></span>
+          <span class="skeleton skeleton--line" style="width:60%;"></span>
+        </div>
+        <div class="danger-toast" data-live-toast hidden>
+          <strong data-i18n="liveTracking.toastTitle">Service notice</strong>
+          <p data-i18n="liveTracking.toastCopy">Resume feed to continue.</p>
+        </div>
+        <div class="live-map__google" aria-label="Google Maps preview">
+          <iframe
+            title="Google Maps Live Preview"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3532.814100574875!2d85.31250881505147!3d27.706017982792814!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb190a85b18491%3A0xdccea6961c3af9b5!2sRatnapark!5e0!3m2!1sen!2snp!4v1700000000000!5m2!1sen!2snp"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </section>
+
+      <section class="section trip-progress">
+        <div class="trip-progress__row">
+          <span class="eta-chip" data-live-eta>--:--</span>
+          <span class="trip-progress__metric" data-live-distance>-- km</span>
+          <span class="trip-progress__metric" data-live-speed>-- km/h</span>
+          <span class="trip-progress__metric" data-live-status>Connecting…</span>
+        </div>
+        <div class="trip-progress__stages">
+          <span class="stage-pill" data-stage="0" data-active="true" data-i18n="liveTracking.stageBoarded">Boarded</span>
+          <span class="stage-pill" data-stage="1" data-i18n="liveTracking.stageEnroute">En-route</span>
+          <span class="stage-pill" data-stage="2" data-i18n="liveTracking.stageApproaching">Approaching</span>
+          <span class="stage-pill" data-stage="3" data-i18n="liveTracking.stageAlighting">Alighting</span>
+        </div>
+      </section>
+
+      <section class="section">
+        <header class="row">
+          <div>
+            <h2 class="section__title" data-i18n="liveTracking.nextStop">Next stop</h2>
+            <p data-next-stop-title class="strong">—</p>
+            <span class="stage-pill stage-pill--ghost" data-next-stop-badge>En-route</span>
+            <p class="text-muted" data-next-stop-meta>—</p>
+          </div>
+          <div class="stack" style="gap:0.4rem;">
+            <button class="button button--ghost" data-action="share-trip" data-i18n="liveTracking.share">Share live trip</button>
+            <button class="button button--ghost" data-action="report-issue" data-i18n="liveTracking.report">Report issue</button>
+          </div>
+        </header>
+        <div class="alert alert--warning" data-warning-copy hidden>
+          <strong data-i18n="liveTracking.warningTitle">Feed paused</strong>
+          <p data-i18n="liveTracking.warningCopy">Bus signal lost. Waiting for next update…</p>
+        </div>
+        <div class="alert alert--warning" data-location-warning hidden>
+          <strong data-i18n="liveTracking.locationTitle">Location permission</strong>
+          <p data-i18n="liveTracking.locationCopy">Enable location in your browser settings for precise tracking.</p>
+        </div>
+        <ul class="stop-list" data-stop-list aria-live="polite"></ul>
+      </section>
+
+      <section class="section">
+        <div class="row row--wrap" style="gap:0.75rem;">
+          <button class="button button--ghost" data-live-resume hidden data-i18n="liveTracking.resume">Resume live feed</button>
+          <button class="button button--ghost" data-action="view-overview" onclick="window.location.href='route_overview.html'" data-i18n="liveTracking.routeOverview">Route overview</button>
+          <button class="button button--primary" data-action="end-trip" data-i18n="liveTracking.endTrip">End trip</button>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal-overlay" data-modal="live-report" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+        <header class="modal__header">
+          <h2 class="modal__title" id="reportModalTitle" data-i18n="liveTracking.reportTitle">Report an issue</h2>
+          <button class="button button--ghost button--icon" type="button" data-action="close-report" data-close-modal aria-label="Close" data-i18n="liveTracking.close">✖</button>
+        </header>
+        <div class="dialog">
+          <button class="button button--ghost" type="button" data-report-type="delay" data-i18n="liveTracking.reportDelay">Service delay</button>
+          <button class="button button--ghost" type="button" data-report-type="crowded" data-i18n="liveTracking.reportCrowded">Overcrowded bus</button>
+          <button class="button button--ghost" type="button" data-report-type="clean" data-i18n="liveTracking.reportClean">Cleanliness issue</button>
+        </div>
+        <div class="modal__actions">
+          <button class="button button--ghost" type="button" data-action="close-report" data-close-modal data-i18n="liveTracking.cancel">Cancel</button>
+          <button class="button button--primary" type="button" data-action="submit-report" data-i18n="liveTracking.submit">Submit</button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Primary">
+      <a class="bottom-nav__item" data-page="dashboard" href="dashboard_home.html">
+        <span class="icon" aria-hidden="true">🏠</span>
+        <span data-i18n="nav.home">Home</span>
+      </a>
+      <a class="bottom-nav__item" data-page="topup" href="top_up_recharge.html">
+        <span class="icon" aria-hidden="true">💰</span>
+        <span data-i18n="nav.topup">Top-up</span>
+      </a>
+      <a class="bottom-nav__item bottom-nav__item--highlight" data-page="tap" href="tap.html">
+        <span class="bottom-nav__highlight-circle">
+          <span class="icon" aria-hidden="true">📲</span>
+        </span>
+        <span data-i18n="nav.tap">Tap</span>
+      </a>
+      <a class="bottom-nav__item" data-page="trips" href="trip_history.html">
+        <span class="icon" aria-hidden="true">🧾</span>
+        <span data-i18n="nav.trips">Trips</span>
+      </a>
+      <a class="bottom-nav__item" data-page="profile" href="user_profile.html">
+        <span class="icon" aria-hidden="true">👤</span>
+        <span data-i18n="nav.profile">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-o9N1j7kCz7kGgZHYGAkM7MBBwPp1p1kNnso98H3mj6k=" crossorigin=""></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const overlay = document.querySelector('.modal-overlay[data-modal="live-report"]');
+      if (overlay) {
+        overlay.setAttribute('hidden', '');
+        overlay.dataset.open = 'false';
+      }
+      document.body.classList.remove('is-modal-open');
+    });
+  </script>
+  <script type="module" src="../js/app.js"></script>
+  <script type="module" src="../js/liveTracking.js"></script>
+</body>
+</html>

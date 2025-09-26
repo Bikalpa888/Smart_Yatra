@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Smart Tap Nepal</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+</head>
+<body class="theme-vibrant" data-page="splash">
+  <div class="page" style="justify-content:center; align-items:center; text-align:center; gap:1.5rem; padding:3rem 1.5rem;">
+    <div class="page__header" style="position:static; border-radius:var(--radius-lg);">
+      <h1 class="page__header-title">Smart Tap Nepal</h1>
+      <p class="page__header-subtitle">Your transit wallet, always ready</p>
+    </div>
+    <div class="section" style="align-items:center;">
+      <div class="progress" aria-hidden="true">
+        <div class="progress__bar" style="width:65%;"></div>
+      </div>
+      <p class="text-muted">Setting up your wallet…</p>
+    </div>
+    <p class="text-muted">Redirecting to sign in.</p>
+  </div>
+  <script>
+    window.setTimeout(() => {
+      window.location.href = 'pages/login.html';
+    }, 1800);
+  </script>
+</body>
+</html>

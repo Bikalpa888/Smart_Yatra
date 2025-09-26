@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Card Detail · Smart Tap Nepal</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+</head>
+<body data-page="admin-card-detail">
+  <div class="page">
+    <header class="page__header">
+      <h1 class="page__header-title" data-i18n="adminCardDetail.title">Card insight</h1>
+      <p class="page__header-subtitle" data-i18n="adminCardDetail.subtitle">Manage status, balance, and linked passes</p>
+    </header>
+
+    <main class="page__content">
+      <section class="card card--gradient" data-tilt="true">
+        <strong data-i18n="adminCardDetail.card">Virtual card · ••2345</strong>
+        <p data-i18n="adminCardDetail.owner">Owner: Sajina Lama</p>
+        <div class="quick-actions">
+          <button class="button button--primary" type="button" data-i18n="adminCardDetail.freeze">Freeze card</button>
+          <button class="button button--ghost" type="button" data-i18n="adminCardDetail.reset">Reset NFC</button>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title" data-i18n="adminCardDetail.summaryTitle">Summary</h2>
+        <ul class="list">
+          <li class="list__item list__item--row">
+            <span data-i18n="adminCardDetail.balance">Balance</span>
+            <strong data-i18n="adminCardDetail.balanceValue">NPR 820</strong>
+          </li>
+          <li class="list__item list__item--row">
+            <span data-i18n="adminCardDetail.pass">Pass linked</span>
+            <strong data-i18n="adminCardDetail.passValue">Metro Unlimited</strong>
+          </li>
+          <li class="list__item list__item--row">
+            <span data-i18n="adminCardDetail.status">Status</span>
+            <strong data-i18n="adminCardDetail.statusValue">Active</strong>
+          </li>
+        </ul>
+        <div class="skeleton-stack" aria-hidden="true">
+          <span class="skeleton skeleton--line"></span>
+          <span class="skeleton skeleton--line" style="width:65%;"></span>
+        </div>
+      </section>
+
+      <section class="section section--flush">
+        <h2 class="section__title" data-i18n="adminCardDetail.activityTitle">Recent activity</h2>
+        <ul class="list">
+          <li class="list__item">
+            <strong data-i18n="adminCardDetail.activity1">Top-up NPR 500 via eSewa</strong>
+            <p class="text-muted" data-i18n="adminCardDetail.activity1Copy">2 hours ago</p>
+          </li>
+          <li class="list__item">
+            <strong data-i18n="adminCardDetail.activity2">Tap at Metro Line 2</strong>
+            <p class="text-muted" data-i18n="adminCardDetail.activity2Copy">Today 08:12</p>
+          </li>
+        </ul>
+        <div class="empty" data-i18n="adminCardDetail.empty">No transactions logged yet.</div>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title" data-i18n="adminCardDetail.actionsTitle">Administrative actions</h2>
+        <div class="grid grid--two">
+          <button class="button button--ghost" type="button" data-i18n="adminCardDetail.issue">Issue replacement</button>
+          <button class="button button--ghost" type="button" data-i18n="adminCardDetail.transfer">Transfer ownership</button>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Primary">
+      <a class="bottom-nav__item" data-page="dashboard" href="dashboard_home.html">
+        <span class="icon" aria-hidden="true">🏠</span>
+        <span data-i18n="nav.home">Home</span>
+      </a>
+      <a class="bottom-nav__item" data-page="topup" href="top_up_recharge.html">
+        <span class="icon" aria-hidden="true">💰</span>
+        <span data-i18n="nav.topup">Top-up</span>
+      </a>
+      <a class="bottom-nav__item bottom-nav__item--highlight" data-page="tap" href="tap.html">
+        <span class="bottom-nav__highlight-circle">
+          <span class="icon" aria-hidden="true">📲</span>
+        </span>
+        <span data-i18n="nav.tap">Tap</span>
+      </a>
+      <a class="bottom-nav__item" data-page="trips" href="trip_history.html">
+        <span class="icon" aria-hidden="true">🧾</span>
+        <span data-i18n="nav.trips">Trips</span>
+      </a>
+      <a class="bottom-nav__item" data-page="profile" href="user_profile.html">
+        <span class="icon" aria-hidden="true">👤</span>
+        <span data-i18n="nav.profile">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <aside class="toast-stack" aria-live="polite">
+    <div class="toast toast--warning" role="status">
+      <span class="toast__icon" aria-hidden="true">⚠️</span>
+      <div class="toast__content">
+        <span class="toast__title" data-i18n="adminCardDetail.toastTitle">Freeze requested</span>
+        <span data-i18n="adminCardDetail.toastBody">We notified the user about the temporary hold.</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="modal-overlay" data-modal="adminCardDetailTransfer" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="adminCardDetailModalTitle">
+      <header class="modal__header">
+        <h2 class="modal__title" id="adminCardDetailModalTitle" data-i18n="adminCardDetail.modalTitle">Transfer card ownership</h2>
+        <button class="button button--ghost button--icon" type="button" aria-label="Close" data-i18n="adminCardDetail.modalClose">✖</button>
+      </header>
+      <div class="dialog">
+        <div class="input-group">
+          <label for="adminCardDetailNewOwner" data-i18n="adminCardDetail.modalLabel">New Tap ID</label>
+          <input id="adminCardDetailNewOwner" type="text" placeholder="ST-000000" />
+        </div>
+      </div>
+      <div class="modal__actions">
+        <button class="button button--ghost" type="button" data-i18n="adminCardDetail.modalCancel">Cancel</button>
+        <button class="button button--primary" type="button" data-i18n="adminCardDetail.modalConfirm">Transfer</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

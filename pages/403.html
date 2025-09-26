@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>403 Forbidden · Smart Tap Nepal</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+</head>
+<body data-page="403">
+  <div class="page">
+    <header class="page__header">
+      <h1 class="page__header-title" data-i18n="403.title">Access denied</h1>
+      <p class="page__header-subtitle" data-i18n="403.subtitle">You don’t have permission to view this area</p>
+    </header>
+
+    <main class="page__content">
+      <section class="card card--gradient" data-tilt="true">
+        <strong data-i18n="403.heroTitle">Error 403</strong>
+        <p data-i18n="403.heroCopy">This feature is restricted to authorised roles.</p>
+        <div class="quick-actions">
+          <a class="button button--primary" href="login.html" data-i18n="403.login">Sign in with another account</a>
+          <a class="button button--ghost" href="support_help.html" data-i18n="403.support">Request access</a>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title" data-i18n="403.tipsTitle">Possible reasons</h2>
+        <ul class="list">
+          <li class="list__item" data-i18n="403.reason1">Your role does not include admin or inspector privileges.</li>
+          <li class="list__item" data-i18n="403.reason2">Your session expired or you logged out elsewhere.</li>
+          <li class="list__item" data-i18n="403.reason3">We detected unusual activity requiring manual review.</li>
+        </ul>
+        <div class="skeleton-stack" aria-hidden="true">
+          <span class="skeleton skeleton--line" style="width:80%;"></span>
+          <span class="skeleton skeleton--line" style="width:55%;"></span>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title" data-i18n="403.contactTitle">Need help?</h2>
+        <p data-i18n="403.contactCopy">Email security@smarttapnepal.com to request elevated access.</p>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Primary">
+      <a class="bottom-nav__item" data-page="dashboard" href="dashboard_home.html">
+        <span class="icon" aria-hidden="true">🏠</span>
+        <span data-i18n="nav.home">Home</span>
+      </a>
+      <a class="bottom-nav__item" data-page="topup" href="top_up_recharge.html">
+        <span class="icon" aria-hidden="true">💰</span>
+        <span data-i18n="nav.topup">Top-up</span>
+      </a>
+      <a class="bottom-nav__item bottom-nav__item--highlight" data-page="tap" href="tap.html">
+        <span class="bottom-nav__highlight-circle">
+          <span class="icon" aria-hidden="true">📲</span>
+        </span>
+        <span data-i18n="nav.tap">Tap</span>
+      </a>
+      <a class="bottom-nav__item" data-page="trips" href="trip_history.html">
+        <span class="icon" aria-hidden="true">🧾</span>
+        <span data-i18n="nav.trips">Trips</span>
+      </a>
+      <a class="bottom-nav__item" data-page="profile" href="user_profile.html">
+        <span class="icon" aria-hidden="true">👤</span>
+        <span data-i18n="nav.profile">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <aside class="toast-stack" aria-live="assertive">
+    <div class="toast toast--error" role="alert">
+      <span class="toast__icon" aria-hidden="true">🚫</span>
+      <div class="toast__content">
+        <span class="toast__title" data-i18n="403.toastTitle">Restricted area</span>
+        <span data-i18n="403.toastBody">Contact your administrator to enable this feature.</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="modal-overlay" data-modal="403-request" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="403ModalTitle">
+      <header class="modal__header">
+        <h2 class="modal__title" id="403ModalTitle" data-i18n="403.modalTitle">Request elevated access</h2>
+        <button class="button button--ghost button--icon" type="button" aria-label="Close" data-i18n="403.modalClose">✖</button>
+      </header>
+      <div class="dialog">
+        <div class="input-group">
+          <label for="403Reason" data-i18n="403.modalLabel">Why do you need access?</label>
+          <textarea id="403Reason" rows="3" placeholder="Explain in English or नेपाली"></textarea>
+        </div>
+      </div>
+      <div class="modal__actions">
+        <button class="button button--ghost" type="button" data-i18n="403.modalCancel">Cancel</button>
+        <button class="button button--primary" type="button" data-i18n="403.modalSubmit">Send request</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

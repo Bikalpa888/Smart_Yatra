@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard · Smart Tap Nepal</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+</head>
+<body data-page="dashboard">
+  <div class="page">
+    <header class="page__header">
+      <h1 class="page__header-title">Namaste, User</h1>
+      <p class="page__header-subtitle">Here’s your travel snapshot for today</p>
+    </header>
+
+    <main class="page__content">
+      <section class="section">
+        <header class="row">
+          <div>
+            <h2 class="section__title" data-i18n="dashboard.liveTrip">Live trip</h2>
+            <p class="text-muted" data-i18n="dashboard.liveTripCopy">Ring Road Express 3A</p>
+          </div>
+          <span class="eta-chip" data-i18n="dashboard.liveEta">06:12</span>
+        </header>
+        <div class="mini-map" aria-hidden="true">
+          <canvas width="320" height="140"></canvas>
+          <div class="mini-map__badge">
+            <span class="status status--success" data-i18n="dashboard.liveStatus">On time</span>
+            <span class="text-muted" data-i18n="dashboard.liveNext">Next: Kalanki • 3 min</span>
+          </div>
+        </div>
+        <button class="button button--primary button--standalone" onclick="window.location.href='live_tracking.html'" data-i18n="dashboard.openLive">Open live tracking</button>
+      </section>
+
+      <section class="card card--gradient" data-tilt="true">
+        <div data-dashboard-card-visual></div>
+        <div class="quick-actions">
+          <a class="button button--card" href="tap.html">Tap now</a>
+          <a class="button button--card" href="top_up_recharge.html">Quick top-up</a>
+          <a class="button button--card" href="card_management.html">Manage cards</a>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title">Active routes</h2>
+        <ul class="list" data-dashboard-routes></ul>
+        <a class="button button--primary button--standalone" href="fare_calculator.html">Plan a new trip</a>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title">Recent activity</h2>
+        <ul class="list" data-dashboard-notes></ul>
+        <a class="button button--primary button--standalone" href="notifications.html">See all notifications</a>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title">Shortcuts</h2>
+        <div class="grid grid--two">
+          <a class="card card--action tilt-card" data-tilt="true" href="tap.html">
+            <strong>Tap & Validate</strong>
+            <p class="text-muted">Open the tap pad instantly for gates and buses.</p>
+          </a>
+          <a class="card card--action tilt-card" data-tilt="true" href="top_up_recharge.html">
+            <strong>Top-up & Credit</strong>
+            <p class="text-muted">Add funds or request a 7-day travel credit.</p>
+          </a>
+          <a class="card card--action tilt-card" data-tilt="true" href="trip_history.html">
+            <strong>Trip History</strong>
+            <p class="text-muted">Review recent rides and fares.</p>
+          </a>
+          <a class="card card--action tilt-card" data-tilt="true" href="transactions.html">
+            <strong>Transactions & Receipts</strong>
+            <p class="text-muted">Filter by ride or top-up and export proofs.</p>
+          </a>
+          <a class="card card--action tilt-card" data-tilt="true" href="passes_subscriptions.html">
+            <strong>Passes & Subscriptions</strong>
+            <p class="text-muted">Check validity and renew your bundles.</p>
+          </a>
+          <a class="card card--action tilt-card" data-tilt="true" href="support_help.html">
+            <strong>Support & Help</strong>
+            <p class="text-muted">Need assistance? We’re here.</p>
+          </a>
+          <a class="card card--action tilt-card" data-tilt="true" href="settings.html">
+            <strong>Settings</strong>
+            <p class="text-muted">Themes, languages, and more.</p>
+          </a>
+        </div>
+      </section>
+    </main>
+
+        <nav class="bottom-nav" aria-label="Primary">
+      <a class="bottom-nav__item" data-page="dashboard" href="dashboard_home.html">
+        <span class="icon" aria-hidden="true">🏠</span>
+        <span>Home</span>
+      </a>
+      <a class="bottom-nav__item" data-page="topup" href="top_up_recharge.html">
+        <span class="icon" aria-hidden="true">💰</span>
+        <span>Top-up</span>
+      </a>
+      <a class="bottom-nav__item bottom-nav__item--highlight" data-page="tap" href="tap.html">
+        <span class="bottom-nav__highlight-circle">
+          <span class="icon" aria-hidden="true">📲</span>
+        </span>
+        <span>Tap</span>
+      </a>
+      <a class="bottom-nav__item" data-page="trips" href="trip_history.html">
+        <span class="icon" aria-hidden="true">🧾</span>
+        <span>Trips</span>
+      </a>
+      <a class="bottom-nav__item" data-page="profile" href="user_profile.html">
+        <span class="icon" aria-hidden="true">👤</span>
+        <span>Profile</span>
+      </a>
+    </nav>
+  </div>
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Virtual Card · Smart Tap Nepal</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+</head>
+<body data-page="virtual-card">
+  <div class="page">
+    <header class="page__header">
+      <h1 class="page__header-title" data-i18n="virtualCard.title">Your virtual Smart Tap card</h1>
+      <p class="page__header-subtitle" data-i18n="virtualCard.subtitle">Tap your phone anywhere without a physical card</p>
+    </header>
+
+    <main class="page__content">
+      <section class="card card--gradient" data-tilt="true">
+        <div class="virtual-card" data-i18n="virtualCard.preview">
+          <div class="virtual-card__top">
+            <span class="virtual-card__chip"></span>
+            <span class="virtual-card__network">Smart Tap</span>
+          </div>
+          <div class="virtual-card__name">Primary commute</div>
+          <div class="virtual-card__balance">
+            <span data-i18n="virtualCard.balanceLabel">Balance</span>
+            <strong data-i18n="virtualCard.balanceValue">NPR 820</strong>
+          </div>
+          <div class="virtual-card__number">**** **** **** 2345</div>
+          <div class="virtual-card__meta">
+            <div>
+              <span class="virtual-card__label" data-i18n="virtualCard.holder">Card holder</span>
+              <span class="virtual-card__value">Sajina Lama</span>
+            </div>
+            <div>
+              <span class="virtual-card__label" data-i18n="virtualCard.expiry">Expires</span>
+              <span class="virtual-card__value">12/27</span>
+            </div>
+          </div>
+        </div>
+        <div class="quick-actions quick-actions--profile">
+          <button class="button button--primary" type="button" data-i18n="virtualCard.add">Add to wallet</button>
+          <button class="button button--ghost" type="button" data-i18n="virtualCard.freeze">Freeze card</button>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title" data-i18n="virtualCard.securityTitle">Security settings</h2>
+        <div class="stack">
+          <label class="row" for="virtualCardBiometric">
+            <span data-i18n="virtualCard.biometric">Require biometrics</span>
+            <span class="toggle">
+              <input id="virtualCardBiometric" type="checkbox" checked />
+              <span class="toggle__handle"></span>
+            </span>
+          </label>
+          <label class="row" for="virtualCardOffline">
+            <span data-i18n="virtualCard.offline">Allow offline taps</span>
+            <span class="toggle">
+              <input id="virtualCardOffline" type="checkbox" />
+              <span class="toggle__handle"></span>
+            </span>
+          </label>
+        </div>
+        <div class="skeleton-stack" aria-hidden="true">
+          <span class="skeleton skeleton--line" style="width:70%;"></span>
+          <span class="skeleton skeleton--line" style="width:40%;"></span>
+        </div>
+      </section>
+
+      <section class="section section--flush">
+        <h2 class="section__title" data-i18n="virtualCard.activityTitle">Recent virtual taps</h2>
+        <ul class="list">
+          <li class="list__item list__item--row">
+            <div>
+              <strong data-i18n="virtualCard.tap1">Metro Line 2</strong>
+              <p class="text-muted" data-i18n="virtualCard.tap1Copy">Today · NPR 35</p>
+            </div>
+            <span class="status status--success" data-i18n="virtualCard.success">Success</span>
+          </li>
+          <li class="list__item list__item--row">
+            <div>
+              <strong data-i18n="virtualCard.tap2">Bus Express 9</strong>
+              <p class="text-muted" data-i18n="virtualCard.tap2Copy">Yesterday · NPR 45</p>
+            </div>
+            <span class="status status--success" data-i18n="virtualCard.success">Success</span>
+          </li>
+        </ul>
+        <div class="empty" data-i18n="virtualCard.empty">No virtual taps recorded yet.</div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Primary">
+      <a class="bottom-nav__item" data-page="dashboard" href="dashboard_home.html">
+        <span class="icon" aria-hidden="true">🏠</span>
+        <span data-i18n="nav.home">Home</span>
+      </a>
+      <a class="bottom-nav__item" data-page="topup" href="top_up_recharge.html">
+        <span class="icon" aria-hidden="true">💰</span>
+        <span data-i18n="nav.topup">Top-up</span>
+      </a>
+      <a class="bottom-nav__item bottom-nav__item--highlight" data-page="tap" href="tap.html">
+        <span class="bottom-nav__highlight-circle">
+          <span class="icon" aria-hidden="true">📲</span>
+        </span>
+        <span data-i18n="nav.tap">Tap</span>
+      </a>
+      <a class="bottom-nav__item" data-page="trips" href="trip_history.html">
+        <span class="icon" aria-hidden="true">🧾</span>
+        <span data-i18n="nav.trips">Trips</span>
+      </a>
+      <a class="bottom-nav__item" data-page="profile" href="user_profile.html">
+        <span class="icon" aria-hidden="true">👤</span>
+        <span data-i18n="nav.profile">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <aside class="toast-stack" aria-live="polite">
+    <div class="toast toast--success" role="status">
+      <span class="toast__icon" aria-hidden="true">📲</span>
+      <div class="toast__content">
+        <span class="toast__title" data-i18n="virtualCard.toastTitle">Added to wallet</span>
+        <span data-i18n="virtualCard.toastBody">Your virtual card is ready to tap offline.</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="modal-overlay" data-modal="virtualCardFreeze" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="virtualCardModalTitle">
+      <header class="modal__header">
+        <h2 class="modal__title" id="virtualCardModalTitle" data-i18n="virtualCard.modalTitle">Freeze this card?</h2>
+        <button class="button button--ghost button--icon" type="button" aria-label="Close" data-i18n="virtualCard.modalClose">✖</button>
+      </header>
+      <div class="dialog">
+        <p data-i18n="virtualCard.modalCopy">Freezing stops all taps instantly. You can unfreeze anytime.</p>
+      </div>
+      <div class="modal__actions">
+        <button class="button button--ghost" type="button" data-i18n="virtualCard.modalCancel">Keep active</button>
+        <button class="button button--primary" type="button" data-i18n="virtualCard.modalConfirm">Freeze card</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

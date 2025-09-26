@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Trip History · Smart Tap Nepal</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+</head>
+<body data-page="trips">
+  <div class="page">
+    <header class="page__header">
+      <h1 class="page__header-title">Trip History</h1>
+      <p class="page__header-subtitle">Review tap-ins, fares, and route details</p>
+    </header>
+
+    <main class="page__content">
+      <section class="section">
+        <h2 class="section__title">Filters</h2>
+        <div class="tab-bar">
+          <button type="button" data-trip-filter="all" data-active="true">All</button>
+          <button type="button" data-trip-filter="weekday">Weekday</button>
+          <button type="button" data-trip-filter="weekend">Weekend</button>
+          <button type="button" data-trip-filter="airport">Airport</button>
+        </div>
+      </section>
+
+      <section class="section section--flush">
+        <ul class="list" data-trip-list></ul>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title">Download receipts</h2>
+        <p class="text-muted">Need official copies? Export a PDF summary with a single tap.</p>
+        <button class="button button--primary button--standalone" type="button" onclick="alert('Download will be available soon!')">Export last 30 days</button>
+      </section>
+    </main>
+
+        <nav class="bottom-nav" aria-label="Primary">
+      <a class="bottom-nav__item" data-page="dashboard" href="dashboard_home.html">
+        <span class="icon" aria-hidden="true">🏠</span>
+        <span>Home</span>
+      </a>
+      <a class="bottom-nav__item" data-page="topup" href="top_up_recharge.html">
+        <span class="icon" aria-hidden="true">💰</span>
+        <span>Top-up</span>
+      </a>
+      <a class="bottom-nav__item bottom-nav__item--highlight" data-page="tap" href="tap.html">
+        <span class="bottom-nav__highlight-circle">
+          <span class="icon" aria-hidden="true">📲</span>
+        </span>
+        <span>Tap</span>
+      </a>
+      <a class="bottom-nav__item" data-page="trips" href="trip_history.html">
+        <span class="icon" aria-hidden="true">🧾</span>
+        <span>Trips</span>
+      </a>
+      <a class="bottom-nav__item" data-page="profile" href="user_profile.html">
+        <span class="icon" aria-hidden="true">👤</span>
+        <span>Profile</span>
+      </a>
+    </nav>
+  </div>
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

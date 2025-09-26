@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KYC Review · Smart Tap Nepal</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+</head>
+<body data-page="admin-kyc-review">
+  <div class="page">
+    <header class="page__header">
+      <h1 class="page__header-title" data-i18n="adminKycReview.title">Review submission</h1>
+      <p class="page__header-subtitle" data-i18n="adminKycReview.subtitle">Check documents, selfie match, and decide</p>
+    </header>
+
+    <main class="page__content">
+      <section class="section">
+        <h2 class="section__title" data-i18n="adminKycReview.applicantTitle">Applicant</h2>
+        <div class="card">
+          <strong data-i18n="adminKycReview.name">Sajina Lama</strong>
+          <p data-i18n="adminKycReview.meta">Submitted 2 mins ago · Citizenship ID</p>
+        </div>
+        <div class="skeleton-stack" aria-hidden="true" style="margin-top:1rem;">
+          <span class="skeleton skeleton--line"></span>
+          <span class="skeleton skeleton--line" style="width:70%;"></span>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title" data-i18n="adminKycReview.documentsTitle">Documents</h2>
+        <div class="grid grid--two">
+          <div class="card" data-i18n="adminKycReview.frontPreview">Front image preview</div>
+          <div class="card" data-i18n="adminKycReview.backPreview">Back image preview</div>
+        </div>
+        <p class="text-muted" data-i18n="adminKycReview.selfie">Selfie matches 97%</p>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title" data-i18n="adminKycReview.decisionTitle">Decision</h2>
+        <form class="stack" data-form-admin-kyc>
+          <div class="input-group" data-state="error">
+            <label for="adminKycReviewDecision" data-i18n="adminKycReview.decisionLabel">Decision</label>
+            <select id="adminKycReviewDecision" required>
+              <option value="" disabled selected data-i18n="adminKycReview.decisionPlaceholder">Choose</option>
+              <option value="approve" data-i18n="adminKycReview.approve">Approve</option>
+              <option value="reject" data-i18n="adminKycReview.reject">Reject</option>
+            </select>
+            <p class="input-group__error" data-i18n="adminKycReview.decisionError">Select a decision.</p>
+          </div>
+          <div class="input-group">
+            <label for="adminKycReviewNotes" data-i18n="adminKycReview.notesLabel">Reviewer notes</label>
+            <textarea id="adminKycReviewNotes" rows="3" placeholder="Write in English / नेपाली"></textarea>
+          </div>
+          <button class="button button--primary" type="submit" data-i18n="adminKycReview.submit">Submit decision</button>
+        </form>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Primary">
+      <a class="bottom-nav__item" data-page="dashboard" href="dashboard_home.html">
+        <span class="icon" aria-hidden="true">🏠</span>
+        <span data-i18n="nav.home">Home</span>
+      </a>
+      <a class="bottom-nav__item" data-page="topup" href="top_up_recharge.html">
+        <span class="icon" aria-hidden="true">💰</span>
+        <span data-i18n="nav.topup">Top-up</span>
+      </a>
+      <a class="bottom-nav__item bottom-nav__item--highlight" data-page="tap" href="tap.html">
+        <span class="bottom-nav__highlight-circle">
+          <span class="icon" aria-hidden="true">📲</span>
+        </span>
+        <span data-i18n="nav.tap">Tap</span>
+      </a>
+      <a class="bottom-nav__item" data-page="trips" href="trip_history.html">
+        <span class="icon" aria-hidden="true">🧾</span>
+        <span data-i18n="nav.trips">Trips</span>
+      </a>
+      <a class="bottom-nav__item" data-page="profile" href="user_profile.html">
+        <span class="icon" aria-hidden="true">👤</span>
+        <span data-i18n="nav.profile">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <aside class="toast-stack" aria-live="polite">
+    <div class="toast toast--success" role="status">
+      <span class="toast__icon" aria-hidden="true">📝</span>
+      <div class="toast__content">
+        <span class="toast__title" data-i18n="adminKycReview.toastTitle">Decision recorded</span>
+        <span data-i18n="adminKycReview.toastBody">Applicant will be notified instantly.</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="modal-overlay" data-modal="adminKycReviewReject" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="adminKycReviewModalTitle">
+      <header class="modal__header">
+        <h2 class="modal__title" id="adminKycReviewModalTitle" data-i18n="adminKycReview.modalTitle">Confirm rejection</h2>
+        <button class="button button--ghost button--icon" type="button" aria-label="Close" data-i18n="adminKycReview.modalClose">✖</button>
+      </header>
+      <div class="dialog">
+        <p data-i18n="adminKycReview.modalCopy">We will share feedback and ask for re-upload.</p>
+      </div>
+      <div class="modal__actions">
+        <button class="button button--ghost" type="button" data-i18n="adminKycReview.modalCancel">Cancel</button>
+        <button class="button button--primary" type="button" data-i18n="adminKycReview.modalConfirm">Reject submission</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inspector Scan · Smart Tap Nepal</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+</head>
+<body data-page="inspector-scan">
+  <div class="page">
+    <header class="page__header">
+      <h1 class="page__header-title" data-i18n="inspectorScan.title">Scan passenger card</h1>
+      <p class="page__header-subtitle" data-i18n="inspectorScan.subtitle">Validate tap history and passes in seconds</p>
+    </header>
+
+    <main class="page__content">
+      <section class="section">
+        <h2 class="section__title" data-i18n="inspectorScan.scannerTitle">Scanner</h2>
+        <div class="qr-box" data-i18n="inspectorScan.qrPlaceholder">Scanner preview loading…</div>
+        <div class="skeleton-stack" aria-hidden="true" style="margin-top:1rem;">
+          <span class="skeleton skeleton--line" style="width:80%;"></span>
+          <span class="skeleton skeleton--line" style="width:45%;"></span>
+        </div>
+        <div class="grid grid--two" style="margin-top:1rem;">
+          <button class="button button--primary" type="button" data-i18n="inspectorScan.scan">Scan QR</button>
+          <button class="button button--ghost" type="button" data-i18n="inspectorScan.nfc">NFC tap</button>
+        </div>
+      </section>
+
+      <section class="section section--flush">
+        <h2 class="section__title" data-i18n="inspectorScan.recentTitle">Recent validations</h2>
+        <ul class="list" data-inspector-recent>
+          <li class="list__item list__item--row">
+            <div>
+              <strong data-i18n="inspectorScan.result1">Card ••2345</strong>
+              <p class="text-muted" data-i18n="inspectorScan.result1Copy">Valid pass · 2 mins ago</p>
+            </div>
+            <span class="status status--success" data-i18n="inspectorScan.valid">Valid</span>
+          </li>
+          <li class="list__item list__item--row">
+            <div>
+              <strong data-i18n="inspectorScan.result2">Card ••9921</strong>
+              <p class="text-muted" data-i18n="inspectorScan.result2Copy">Top-up required</p>
+            </div>
+            <span class="status status--warning" data-i18n="inspectorScan.warning">Warn</span>
+          </li>
+        </ul>
+        <div class="empty" data-i18n="inspectorScan.empty">No scans yet.</div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Primary">
+      <a class="bottom-nav__item" data-page="dashboard" href="dashboard_home.html">
+        <span class="icon" aria-hidden="true">🏠</span>
+        <span data-i18n="nav.home">Home</span>
+      </a>
+      <a class="bottom-nav__item" data-page="topup" href="top_up_recharge.html">
+        <span class="icon" aria-hidden="true">💰</span>
+        <span data-i18n="nav.topup">Top-up</span>
+      </a>
+      <a class="bottom-nav__item bottom-nav__item--highlight" data-page="tap" href="tap.html">
+        <span class="bottom-nav__highlight-circle">
+          <span class="icon" aria-hidden="true">📲</span>
+        </span>
+        <span data-i18n="nav.tap">Tap</span>
+      </a>
+      <a class="bottom-nav__item" data-page="trips" href="trip_history.html">
+        <span class="icon" aria-hidden="true">🧾</span>
+        <span data-i18n="nav.trips">Trips</span>
+      </a>
+      <a class="bottom-nav__item" data-page="profile" href="user_profile.html">
+        <span class="icon" aria-hidden="true">👤</span>
+        <span data-i18n="nav.profile">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <aside class="toast-stack" aria-live="polite">
+    <div class="toast toast--success" role="status">
+      <span class="toast__icon" aria-hidden="true">✅</span>
+      <div class="toast__content">
+        <span class="toast__title" data-i18n="inspectorScan.toastTitle">Scan complete</span>
+        <span data-i18n="inspectorScan.toastBody">Passenger card validated successfully.</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="modal-overlay" data-modal="inspectorScanManual" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="inspectorScanModalTitle">
+      <header class="modal__header">
+        <h2 class="modal__title" id="inspectorScanModalTitle" data-i18n="inspectorScan.modalTitle">Manual entry</h2>
+        <button class="button button--ghost button--icon" type="button" aria-label="Close" data-i18n="inspectorScan.modalClose">✖</button>
+      </header>
+      <div class="dialog">
+        <div class="input-group">
+          <label for="manualCard" data-i18n="inspectorScan.modalLabel">Card number</label>
+          <input id="manualCard" type="text" placeholder="Card ID" />
+        </div>
+      </div>
+      <div class="modal__actions">
+        <button class="button button--ghost" type="button" data-i18n="inspectorScan.modalCancel">Cancel</button>
+        <button class="button button--primary" type="button" data-i18n="inspectorScan.modalConfirm">Validate</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

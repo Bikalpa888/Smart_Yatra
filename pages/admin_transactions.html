@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Transactions · Smart Tap Nepal</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+</head>
+<body data-page="admin-transactions">
+  <div class="page">
+    <header class="page__header">
+      <h1 class="page__header-title" data-i18n="adminTransactions.title">Transactions monitor</h1>
+      <p class="page__header-subtitle" data-i18n="adminTransactions.subtitle">Audit top-ups, fares, and refunds across the network</p>
+    </header>
+
+    <main class="page__content">
+      <section class="section">
+        <h2 class="section__title" data-i18n="adminTransactions.filtersTitle">Filters</h2>
+        <form class="stack" data-form-admin-transactions>
+          <div class="input-group" data-state="error">
+            <label for="adminTransactionsDate" data-i18n="adminTransactions.dateLabel">Date range</label>
+            <input id="adminTransactionsDate" type="text" placeholder="2024-04-01 to 2024-04-30" required />
+            <p class="input-group__error" data-i18n="adminTransactions.dateError">Select a valid range.</p>
+          </div>
+          <div class="chip-set">
+            <button class="chip" type="button" data-i18n="adminTransactions.filterAll">All</button>
+            <button class="chip" type="button" data-i18n="adminTransactions.filterTopup">Top-ups</button>
+            <button class="chip" type="button" data-i18n="adminTransactions.filterFare">Fares</button>
+            <button class="chip" type="button" data-i18n="adminTransactions.filterRefund">Refunds</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="section section--flush">
+        <h2 class="section__title" data-i18n="adminTransactions.tableTitle">Transactions list</h2>
+        <div class="table-wrapper">
+          <table class="table">
+            <thead>
+              <tr>
+                <th data-i18n="adminTransactions.colId">Txn ID</th>
+                <th data-i18n="adminTransactions.colUser">User</th>
+                <th data-i18n="adminTransactions.colType">Type</th>
+                <th data-i18n="adminTransactions.colAmount">Amount</th>
+                <th data-i18n="adminTransactions.colStatus">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="adminTransactions.row1Id">TXN-982345</td>
+                <td data-i18n="adminTransactions.row1User">Sajina Lama</td>
+                <td data-i18n="adminTransactions.row1Type">Top-up</td>
+                <td data-i18n="adminTransactions.row1Amount">NPR 500</td>
+                <td><span class="status status--success" data-i18n="adminTransactions.statusSuccess">Success</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="adminTransactions.row2Id">TXN-982346</td>
+                <td data-i18n="adminTransactions.row2User">Ramesh Thapa</td>
+                <td data-i18n="adminTransactions.row2Type">Fare</td>
+                <td data-i18n="adminTransactions.row2Amount">NPR 35</td>
+                <td><span class="status status--success" data-i18n="adminTransactions.statusSettled">Settled</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="adminTransactions.row3Id">TXN-982347</td>
+                <td data-i18n="adminTransactions.row3User">Anita KC</td>
+                <td data-i18n="adminTransactions.row3Type">Refund</td>
+                <td data-i18n="adminTransactions.row3Amount">- NPR 20</td>
+                <td><span class="status status--warning" data-i18n="adminTransactions.statusPending">Pending</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="empty" data-i18n="adminTransactions.empty">No transactions for this filter.</div>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title" data-i18n="adminTransactions.actionsTitle">Actions</h2>
+        <div class="grid grid--two">
+          <button class="button button--primary" type="button" data-i18n="adminTransactions.export">Export CSV</button>
+          <button class="button button--ghost" type="button" data-i18n="adminTransactions.flag">Flag suspicious</button>
+        </div>
+        <div class="skeleton-stack" aria-hidden="true" style="margin-top:1rem;">
+          <span class="skeleton skeleton--line"></span>
+          <span class="skeleton skeleton--line" style="width:45%;"></span>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Primary">
+      <a class="bottom-nav__item" data-page="dashboard" href="dashboard_home.html">
+        <span class="icon" aria-hidden="true">🏠</span>
+        <span data-i18n="nav.home">Home</span>
+      </a>
+      <a class="bottom-nav__item" data-page="topup" href="top_up_recharge.html">
+        <span class="icon" aria-hidden="true">💰</span>
+        <span data-i18n="nav.topup">Top-up</span>
+      </a>
+      <a class="bottom-nav__item bottom-nav__item--highlight" data-page="tap" href="tap.html">
+        <span class="bottom-nav__highlight-circle">
+          <span class="icon" aria-hidden="true">📲</span>
+        </span>
+        <span data-i18n="nav.tap">Tap</span>
+      </a>
+      <a class="bottom-nav__item" data-page="trips" href="trip_history.html">
+        <span class="icon" aria-hidden="true">🧾</span>
+        <span data-i18n="nav.trips">Trips</span>
+      </a>
+      <a class="bottom-nav__item" data-page="profile" href="user_profile.html">
+        <span class="icon" aria-hidden="true">👤</span>
+        <span data-i18n="nav.profile">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <aside class="toast-stack" aria-live="polite">
+    <div class="toast toast--info" role="status">
+      <span class="toast__icon" aria-hidden="true">💳</span>
+      <div class="toast__content">
+        <span class="toast__title" data-i18n="adminTransactions.toastTitle">Transactions refreshed</span>
+        <span data-i18n="adminTransactions.toastBody">Showing live data from the clearing service.</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="modal-overlay" data-modal="adminTransactionsFlag" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="adminTransactionsModalTitle">
+      <header class="modal__header">
+        <h2 class="modal__title" id="adminTransactionsModalTitle" data-i18n="adminTransactions.modalTitle">Flag transaction</h2>
+        <button class="button button--ghost button--icon" type="button" aria-label="Close" data-i18n="adminTransactions.modalClose">✖</button>
+      </header>
+      <div class="dialog">
+        <div class="input-group">
+          <label for="adminTransactionsFlagReason" data-i18n="adminTransactions.modalLabel">Reason</label>
+          <textarea id="adminTransactionsFlagReason" rows="3"></textarea>
+        </div>
+      </div>
+      <div class="modal__actions">
+        <button class="button button--ghost" type="button" data-i18n="adminTransactions.modalCancel">Cancel</button>
+        <button class="button button--primary" type="button" data-i18n="adminTransactions.modalConfirm">Flag</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

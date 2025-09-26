@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Terms of Service · Smart Tap Nepal</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+</head>
+<body data-page="terms-of-service">
+  <div class="page">
+    <header class="page__header">
+      <h1 class="page__header-title" data-i18n="terms.title">Terms of service</h1>
+      <p class="page__header-subtitle" data-i18n="terms.subtitle">Understand the rules for using Smart Tap Nepal</p>
+    </header>
+
+    <main class="page__content">
+      <section class="section">
+        <h2 class="section__title" data-i18n="terms.introTitle">Agreement</h2>
+        <p data-i18n="terms.introCopy">By creating an account you agree to comply with fare rules, usage guidelines, and applicable laws.</p>
+        <div class="skeleton-stack" aria-hidden="true">
+          <span class="skeleton skeleton--line" style="width:90%;"></span>
+          <span class="skeleton skeleton--line" style="width:70%;"></span>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title" data-i18n="terms.usageTitle">Using the service</h2>
+        <ol class="list">
+          <li class="list__item" data-i18n="terms.usage1">Only tap cards assigned to you unless you have family sharing rights.</li>
+          <li class="list__item" data-i18n="terms.usage2">Maintain accurate KYC details and update us within 30 days of changes.</li>
+          <li class="list__item" data-i18n="terms.usage3">Follow inspector instructions during spot checks.</li>
+        </ol>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title" data-i18n="terms.paymentsTitle">Payments</h2>
+        <p data-i18n="terms.paymentsCopy">Top-ups are non-transferable but refundable under our refund policy. Chargebacks may suspend your account.</p>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title" data-i18n="terms.liabilityTitle">Liability</h2>
+        <p data-i18n="terms.liabilityCopy">Smart Tap Nepal is not responsible for delays caused by operators or extreme weather, but we will help file claims.</p>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title" data-i18n="terms.changesTitle">Changes</h2>
+        <p data-i18n="terms.changesCopy">We may update these terms occasionally and will notify you before changes take effect.</p>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Primary">
+      <a class="bottom-nav__item" data-page="dashboard" href="dashboard_home.html">
+        <span class="icon" aria-hidden="true">🏠</span>
+        <span data-i18n="nav.home">Home</span>
+      </a>
+      <a class="bottom-nav__item" data-page="topup" href="top_up_recharge.html">
+        <span class="icon" aria-hidden="true">💰</span>
+        <span data-i18n="nav.topup">Top-up</span>
+      </a>
+      <a class="bottom-nav__item bottom-nav__item--highlight" data-page="tap" href="tap.html">
+        <span class="bottom-nav__highlight-circle">
+          <span class="icon" aria-hidden="true">📲</span>
+        </span>
+        <span data-i18n="nav.tap">Tap</span>
+      </a>
+      <a class="bottom-nav__item" data-page="trips" href="trip_history.html">
+        <span class="icon" aria-hidden="true">🧾</span>
+        <span data-i18n="nav.trips">Trips</span>
+      </a>
+      <a class="bottom-nav__item" data-page="profile" href="user_profile.html">
+        <span class="icon" aria-hidden="true">👤</span>
+        <span data-i18n="nav.profile">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <aside class="toast-stack" aria-live="polite">
+    <div class="toast toast--info" role="status">
+      <span class="toast__icon" aria-hidden="true">📄</span>
+      <div class="toast__content">
+        <span class="toast__title" data-i18n="terms.toastTitle">Terms updated</span>
+        <span data-i18n="terms.toastBody">Changes take effect on 1 Jestha.</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="modal-overlay" data-modal="terms-agree" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="termsModalTitle">
+      <header class="modal__header">
+        <h2 class="modal__title" id="termsModalTitle" data-i18n="terms.modalTitle">Accept updated terms?</h2>
+        <button class="button button--ghost button--icon" type="button" aria-label="Close" data-i18n="terms.modalClose">✖</button>
+      </header>
+      <div class="dialog">
+        <p data-i18n="terms.modalCopy">You need to accept new terms to continue using Smart Tap Nepal.</p>
+      </div>
+      <div class="modal__actions">
+        <button class="button button--ghost" type="button" data-i18n="terms.modalDecline">Decline</button>
+        <button class="button button--primary" type="button" data-i18n="terms.modalAccept">Accept</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

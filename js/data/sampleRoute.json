@@ -1,0 +1,17 @@
+{
+  "serviceId": "ring-road-express",
+  "name": "Ring Road Express 3A",
+  "polyline": [
+    { "lat": 27.7060, "lng": 85.3147 },
+    { "lat": 27.7069, "lng": 85.3175 },
+    { "lat": 27.7078, "lng": 85.3201 },
+    { "lat": 27.7092, "lng": 85.3236 },
+    { "lat": 27.7110, "lng": 85.3274 },
+    { "lat": 27.7135, "lng": 85.3318 },
+    { "lat": 27.7158, "lng": 85.3356 },
+    { "lat": 27.7181, "lng": 85.3392 },
+    { "lat": 27.7204, "lng": 85.3427 }
+  ],
+  "totalDistanceKm": 7.4,
+  "expectedDurationMin": 22
+}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Login · Smart Tap Nepal</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+</head>
+<body data-page="admin-login">
+  <div class="page">
+    <header class="page__header">
+      <h1 class="page__header-title" data-i18n="adminLogin.title">Admin console access</h1>
+      <p class="page__header-subtitle" data-i18n="adminLogin.subtitle">Sign in to manage the Smart Tap Nepal network</p>
+    </header>
+
+    <main class="page__content">
+      <section class="section">
+        <h2 class="section__title" data-i18n="adminLogin.formTitle">Verify credentials</h2>
+        <form class="stack" data-form-admin-login>
+          <div class="input-group" data-state="error">
+            <label for="adminEmail" data-i18n="adminLogin.email">Work email</label>
+            <input id="adminEmail" name="email" type="email" placeholder="you@smarttapnepal.com" required />
+            <p class="input-group__error" data-i18n="adminLogin.emailError">Enter your Smart Tap Nepal email.</p>
+          </div>
+          <div class="input-group">
+            <label for="adminPassword" data-i18n="adminLogin.password">Password</label>
+            <input id="adminPassword" name="password" type="password" placeholder="********" required />
+          </div>
+          <div class="input-group">
+            <label for="adminOtp" data-i18n="adminLogin.otp">Admin OTP</label>
+            <input id="adminOtp" name="otp" type="text" inputmode="numeric" pattern="[0-9]{6}" placeholder="123456" required />
+          </div>
+          <div class="skeleton-stack" aria-hidden="true">
+            <span class="skeleton skeleton--line"></span>
+            <span class="skeleton skeleton--line" style="width:50%;"></span>
+          </div>
+          <button class="button button--primary" type="submit" data-i18n="adminLogin.submit">Enter console</button>
+        </form>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title" data-i18n="adminLogin.securityTitle">Security reminders</h2>
+        <ul class="list">
+          <li class="list__item" data-i18n="adminLogin.tip1">Use the admin console only on trusted devices.</li>
+          <li class="list__item" data-i18n="adminLogin.tip2">Never share OTP codes.</li>
+          <li class="list__item" data-i18n="adminLogin.tip3">Log out after each session.</li>
+        </ul>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Primary">
+      <a class="bottom-nav__item" data-page="dashboard" href="dashboard_home.html">
+        <span class="icon" aria-hidden="true">🏠</span>
+        <span data-i18n="nav.home">Home</span>
+      </a>
+      <a class="bottom-nav__item" data-page="topup" href="top_up_recharge.html">
+        <span class="icon" aria-hidden="true">💰</span>
+        <span data-i18n="nav.topup">Top-up</span>
+      </a>
+      <a class="bottom-nav__item bottom-nav__item--highlight" data-page="tap" href="tap.html">
+        <span class="bottom-nav__highlight-circle">
+          <span class="icon" aria-hidden="true">📲</span>
+        </span>
+        <span data-i18n="nav.tap">Tap</span>
+      </a>
+      <a class="bottom-nav__item" data-page="trips" href="trip_history.html">
+        <span class="icon" aria-hidden="true">🧾</span>
+        <span data-i18n="nav.trips">Trips</span>
+      </a>
+      <a class="bottom-nav__item" data-page="profile" href="user_profile.html">
+        <span class="icon" aria-hidden="true">👤</span>
+        <span data-i18n="nav.profile">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <aside class="toast-stack" aria-live="assertive">
+    <div class="toast toast--info" role="status">
+      <span class="toast__icon" aria-hidden="true">🔐</span>
+      <div class="toast__content">
+        <span class="toast__title" data-i18n="adminLogin.toastTitle">OTP required</span>
+        <span data-i18n="adminLogin.toastBody">Check your secure device for the six-digit code.</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="modal-overlay" data-modal="adminLoginHelp" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="adminLoginModalTitle">
+      <header class="modal__header">
+        <h2 class="modal__title" id="adminLoginModalTitle" data-i18n="adminLogin.modalTitle">Having trouble?</h2>
+        <button class="button button--ghost button--icon" type="button" aria-label="Close" data-i18n="adminLogin.modalClose">✖</button>
+      </header>
+      <div class="dialog">
+        <p data-i18n="adminLogin.modalCopy">Contact operations security at secops@smarttapnepal.com.</p>
+      </div>
+      <div class="modal__actions">
+        <button class="button button--ghost" type="button" data-i18n="adminLogin.modalDismiss">Dismiss</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

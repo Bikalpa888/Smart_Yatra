@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Trip Detail · Smart Tap Nepal</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+</head>
+<body data-page="trip-detail">
+  <div class="page">
+    <header class="page__header">
+      <h1 class="page__header-title" data-i18n="tripDetail.title">Trip detail</h1>
+      <p class="page__header-subtitle" data-i18n="tripDetail.subtitle">See checkpoints, fares, and validations for a single ride</p>
+    </header>
+
+    <main class="page__content">
+      <section class="card card--gradient" data-tilt="true">
+        <strong data-i18n="tripDetail.heroTitle">Ring Road Express · 24 Baisakh</strong>
+        <p data-i18n="tripDetail.heroCopy">Validated using Virtual Card • NPR 55</p>
+        <div class="quick-actions">
+          <a class="button button--primary" href="dispute_trip.html" data-i18n="tripDetail.dispute">Dispute trip</a>
+          <button class="button button--ghost" type="button" data-i18n="tripDetail.download">Download receipt</button>
+        </div>
+      </section>
+
+      <section class="section section--flush">
+        <h2 class="section__title" data-i18n="tripDetail.timelineTitle">Timeline</h2>
+        <div class="timeline">
+          <div class="timeline__item">
+            <span class="timeline__marker"></span>
+            <div>
+              <strong data-i18n="tripDetail.checkIn">Check-in · 08:05</strong>
+              <p class="text-muted" data-i18n="tripDetail.checkInCopy">Ratnapark Stop · Gate 3</p>
+            </div>
+          </div>
+          <div class="timeline__item">
+            <span class="timeline__marker"></span>
+            <div>
+              <strong data-i18n="tripDetail.midRide">Inspector validation · 08:18</strong>
+              <p class="text-muted" data-i18n="tripDetail.midRideCopy">Inspector Karma Sherpa scanned your QR code.</p>
+            </div>
+          </div>
+          <div class="timeline__item">
+            <span class="timeline__marker"></span>
+            <div>
+              <strong data-i18n="tripDetail.checkOut">Check-out · 08:42</strong>
+              <p class="text-muted" data-i18n="tripDetail.checkOutCopy">Jawalakhel Station · Gate 1</p>
+            </div>
+          </div>
+        </div>
+        <div class="skeleton-stack" aria-hidden="true">
+          <span class="skeleton skeleton--line" style="width:85%;"></span>
+          <span class="skeleton skeleton--line" style="width:65%;"></span>
+          <span class="skeleton skeleton--line" style="width:45%;"></span>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title" data-i18n="tripDetail.summaryTitle">Fare summary</h2>
+        <ul class="list">
+          <li class="list__item list__item--row">
+            <span data-i18n="tripDetail.baseFare">Base fare</span>
+            <strong data-i18n="tripDetail.baseFareAmount">NPR 40</strong>
+          </li>
+          <li class="list__item list__item--row">
+            <span data-i18n="tripDetail.peakSurcharge">Peak hour surcharge</span>
+            <strong data-i18n="tripDetail.peakSurchargeAmount">NPR 10</strong>
+          </li>
+          <li class="list__item list__item--row">
+            <span data-i18n="tripDetail.discount">Student discount</span>
+            <strong data-i18n="tripDetail.discountAmount">- NPR 5</strong>
+          </li>
+          <li class="list__item list__item--row">
+            <span data-i18n="tripDetail.total">Total charged</span>
+            <strong data-i18n="tripDetail.totalAmount">NPR 45</strong>
+          </li>
+        </ul>
+        <div class="empty" data-i18n="tripDetail.empty">No adjustments were made.</div>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title" data-i18n="tripDetail.actionsTitle">Actions</h2>
+        <div class="grid grid--two">
+          <button class="button button--ghost" type="button" data-i18n="tripDetail.share">Share trip</button>
+          <a class="button button--ghost" href="routes_search.html" data-i18n="tripDetail.plan">Plan similar route</a>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Primary">
+      <a class="bottom-nav__item" data-page="dashboard" href="dashboard_home.html">
+        <span class="icon" aria-hidden="true">🏠</span>
+        <span data-i18n="nav.home">Home</span>
+      </a>
+      <a class="bottom-nav__item" data-page="topup" href="top_up_recharge.html">
+        <span class="icon" aria-hidden="true">💰</span>
+        <span data-i18n="nav.topup">Top-up</span>
+      </a>
+      <a class="bottom-nav__item bottom-nav__item--highlight" data-page="tap" href="tap.html">
+        <span class="bottom-nav__highlight-circle">
+          <span class="icon" aria-hidden="true">📲</span>
+        </span>
+        <span data-i18n="nav.tap">Tap</span>
+      </a>
+      <a class="bottom-nav__item" data-page="trips" href="trip_history.html">
+        <span class="icon" aria-hidden="true">🧾</span>
+        <span data-i18n="nav.trips">Trips</span>
+      </a>
+      <a class="bottom-nav__item" data-page="profile" href="user_profile.html">
+        <span class="icon" aria-hidden="true">👤</span>
+        <span data-i18n="nav.profile">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <aside class="toast-stack" aria-live="polite">
+    <div class="toast toast--info" role="status">
+      <span class="toast__icon" aria-hidden="true">🚌</span>
+      <div class="toast__content">
+        <span class="toast__title" data-i18n="tripDetail.toastTitle">Trip synced</span>
+        <span data-i18n="tripDetail.toastBody">Offline data matched with Kathmandu Metro servers.</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="modal-overlay" data-modal="trip-evidence" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="tripDetailModalTitle">
+      <header class="modal__header">
+        <h2 class="modal__title" id="tripDetailModalTitle" data-i18n="tripDetail.modalTitle">Download evidence</h2>
+        <button class="button button--ghost button--icon" type="button" aria-label="Close" data-i18n="tripDetail.modalClose">✖</button>
+      </header>
+      <div class="dialog">
+        <p data-i18n="tripDetail.modalCopy">Select the documents you need for a dispute or reimbursement.</p>
+        <div class="input-group">
+          <label data-i18n="tripDetail.modalReceipts">Receipts</label>
+          <div class="chip-set">
+            <button class="chip" type="button" data-i18n="tripDetail.modalPdf">PDF receipt</button>
+            <button class="chip" type="button" data-i18n="tripDetail.modalCsv">CSV log</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal__actions">
+        <button class="button button--ghost" type="button" data-i18n="tripDetail.modalCancel">Cancel</button>
+        <button class="button button--primary" type="button" data-i18n="tripDetail.modalDownload">Download</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

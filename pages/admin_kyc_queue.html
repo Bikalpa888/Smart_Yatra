@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KYC Queue · Smart Tap Nepal</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+</head>
+<body data-page="admin-kyc-queue">
+  <div class="page">
+    <header class="page__header">
+      <h1 class="page__header-title" data-i18n="adminKycQueue.title">KYC review queue</h1>
+      <p class="page__header-subtitle" data-i18n="adminKycQueue.subtitle">Approve or reject user verification submissions</p>
+    </header>
+
+    <main class="page__content">
+      <section class="section">
+        <h2 class="section__title" data-i18n="adminKycQueue.summaryTitle">Queue stats</h2>
+        <div class="grid grid--two">
+          <div>
+            <span class="text-muted" data-i18n="adminKycQueue.pending">Pending</span>
+            <strong data-i18n="adminKycQueue.pendingValue">12</strong>
+          </div>
+          <div>
+            <span class="text-muted" data-i18n="adminKycQueue.sla">Oldest submission</span>
+            <strong data-i18n="adminKycQueue.slaValue">8 mins</strong>
+          </div>
+        </div>
+        <div class="skeleton-stack" aria-hidden="true" style="margin-top:1rem;">
+          <span class="skeleton skeleton--line"></span>
+          <span class="skeleton skeleton--line" style="width:60%;"></span>
+        </div>
+      </section>
+
+      <section class="section section--flush">
+        <h2 class="section__title" data-i18n="adminKycQueue.listTitle">Awaiting review</h2>
+        <ul class="list">
+          <li class="list__item">
+            <div class="row">
+              <div>
+                <strong data-i18n="adminKycQueue.entry1">Sajina Lama</strong>
+                <p class="text-muted" data-i18n="adminKycQueue.entry1Copy">Citizenship ID · Submitted 2 mins ago</p>
+              </div>
+              <div class="chip-set">
+                <a class="chip" href="admin_kyc_review.html" data-i18n="adminKycQueue.review">Review</a>
+                <button class="chip" type="button" data-i18n="adminKycQueue.assign">Assign</button>
+              </div>
+            </div>
+          </li>
+          <li class="list__item">
+            <div class="row">
+              <div>
+                <strong data-i18n="adminKycQueue.entry2">Ramesh Thapa</strong>
+                <p class="text-muted" data-i18n="adminKycQueue.entry2Copy">Passport · Submitted 5 mins ago</p>
+              </div>
+              <div class="chip-set">
+                <button class="chip" type="button" data-i18n="adminKycQueue.review">Review</button>
+              </div>
+            </div>
+          </li>
+        </ul>
+        <div class="empty" data-i18n="adminKycQueue.empty">Queue cleared. Great work!</div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Primary">
+      <a class="bottom-nav__item" data-page="dashboard" href="dashboard_home.html">
+        <span class="icon" aria-hidden="true">🏠</span>
+        <span data-i18n="nav.home">Home</span>
+      </a>
+      <a class="bottom-nav__item" data-page="topup" href="top_up_recharge.html">
+        <span class="icon" aria-hidden="true">💰</span>
+        <span data-i18n="nav.topup">Top-up</span>
+      </a>
+      <a class="bottom-nav__item bottom-nav__item--highlight" data-page="tap" href="tap.html">
+        <span class="bottom-nav__highlight-circle">
+          <span class="icon" aria-hidden="true">📲</span>
+        </span>
+        <span data-i18n="nav.tap">Tap</span>
+      </a>
+      <a class="bottom-nav__item" data-page="trips" href="trip_history.html">
+        <span class="icon" aria-hidden="true">🧾</span>
+        <span data-i18n="nav.trips">Trips</span>
+      </a>
+      <a class="bottom-nav__item" data-page="profile" href="user_profile.html">
+        <span class="icon" aria-hidden="true">👤</span>
+        <span data-i18n="nav.profile">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <aside class="toast-stack" aria-live="polite">
+    <div class="toast toast--info" role="status">
+      <span class="toast__icon" aria-hidden="true">🕒</span>
+      <div class="toast__content">
+        <span class="toast__title" data-i18n="adminKycQueue.toastTitle">Queue refreshed</span>
+        <span data-i18n="adminKycQueue.toastBody">Fetched newest submissions from API.</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="modal-overlay" data-modal="adminKycQueueAssign" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="adminKycQueueModalTitle">
+      <header class="modal__header">
+        <h2 class="modal__title" id="adminKycQueueModalTitle" data-i18n="adminKycQueue.modalTitle">Assign reviewer</h2>
+        <button class="button button--ghost button--icon" type="button" aria-label="Close" data-i18n="adminKycQueue.modalClose">✖</button>
+      </header>
+      <div class="dialog">
+        <div class="input-group">
+          <label for="adminKycQueueReviewer" data-i18n="adminKycQueue.modalLabel">Reviewer</label>
+          <select id="adminKycQueueReviewer">
+            <option data-i18n="adminKycQueue.reviewer1">Asha</option>
+            <option data-i18n="adminKycQueue.reviewer2">Bikash</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal__actions">
+        <button class="button button--ghost" type="button" data-i18n="adminKycQueue.modalCancel">Cancel</button>
+        <button class="button button--primary" type="button" data-i18n="adminKycQueue.modalConfirm">Assign</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

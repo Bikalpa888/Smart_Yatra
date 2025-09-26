@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Assign Pass to Card · Smart Tap Nepal</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+</head>
+<body data-page="card-assign-pass">
+  <div class="page">
+    <header class="page__header">
+      <h1 class="page__header-title" data-i18n="assign.title">Assign pass to card</h1>
+      <p class="page__header-subtitle" data-i18n="assign.subtitle">Link your travel pass with a physical or virtual card</p>
+    </header>
+
+    <main class="page__content">
+      <section class="section">
+        <h2 class="section__title" data-i18n="assign.passTitle">Select pass</h2>
+        <form class="stack" data-form-assign>
+          <div class="input-group" data-state="error">
+            <label for="assignPass" data-i18n="assign.passLabel">Choose a pass</label>
+            <select id="assignPass" name="pass" required>
+              <option value="" disabled selected data-i18n="assign.passPlaceholder">Select pass</option>
+              <option value="metro" data-i18n="assign.passMetro">Metro Unlimited · Monthly</option>
+              <option value="student" data-i18n="assign.passStudent">Student Flexi</option>
+              <option value="express" data-i18n="assign.passExpress">Express Shuttle 10-ride</option>
+            </select>
+            <p class="input-group__error" data-i18n="assign.passError">Please pick a pass.</p>
+          </div>
+          <div class="input-group" data-state="error">
+            <label for="assignCard" data-i18n="assign.cardLabel">Choose a card</label>
+            <select id="assignCard" name="card" required>
+              <option value="" disabled selected data-i18n="assign.cardPlaceholder">Select card</option>
+              <option value="virtual" data-i18n="assign.cardVirtual">Virtual Card · Ending 2345</option>
+              <option value="physical" data-i18n="assign.cardPhysical">Physical Card · Ending 9912</option>
+            </select>
+            <p class="input-group__error" data-i18n="assign.cardError">Select a card to continue.</p>
+          </div>
+          <div class="input-group">
+            <label for="assignStart" data-i18n="assign.startLabel">Activation date</label>
+            <input id="assignStart" name="start" type="date" />
+          </div>
+          <div class="skeleton-stack" aria-hidden="true">
+            <span class="skeleton skeleton--line"></span>
+            <span class="skeleton skeleton--line" style="width:65%;"></span>
+          </div>
+          <button class="button button--primary" type="submit" data-i18n="assign.submit">Assign pass</button>
+        </form>
+      </section>
+
+      <section class="section section--flush">
+        <h2 class="section__title" data-i18n="assign.linkedTitle">Linked passes</h2>
+        <ul class="list">
+          <li class="list__item">
+            <div class="row">
+              <div>
+                <strong data-i18n="assign.linked1">Metro Unlimited → Virtual Card</strong>
+                <p class="text-muted" data-i18n="assign.linked1Copy">Activated on 15 Baisakh</p>
+              </div>
+              <span class="status status--success" data-i18n="assign.active">Active</span>
+            </div>
+            <div class="chip-set">
+              <button class="chip" type="button" data-i18n="assign.switch">Switch card</button>
+              <button class="chip" type="button" data-i18n="assign.remove">Remove</button>
+            </div>
+          </li>
+        </ul>
+        <div class="empty" data-i18n="assign.empty">No passes linked yet.</div>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title" data-i18n="assign.tipsTitle">Tips</h2>
+        <p class="text-muted" data-i18n="assign.tipsCopy">Assign passes to virtual cards for faster tap experiences and instant renewals.</p>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Primary">
+      <a class="bottom-nav__item" data-page="dashboard" href="dashboard_home.html">
+        <span class="icon" aria-hidden="true">🏠</span>
+        <span data-i18n="nav.home">Home</span>
+      </a>
+      <a class="bottom-nav__item" data-page="topup" href="top_up_recharge.html">
+        <span class="icon" aria-hidden="true">💰</span>
+        <span data-i18n="nav.topup">Top-up</span>
+      </a>
+      <a class="bottom-nav__item bottom-nav__item--highlight" data-page="tap" href="tap.html">
+        <span class="bottom-nav__highlight-circle">
+          <span class="icon" aria-hidden="true">📲</span>
+        </span>
+        <span data-i18n="nav.tap">Tap</span>
+      </a>
+      <a class="bottom-nav__item" data-page="trips" href="trip_history.html">
+        <span class="icon" aria-hidden="true">🧾</span>
+        <span data-i18n="nav.trips">Trips</span>
+      </a>
+      <a class="bottom-nav__item" data-page="profile" href="user_profile.html">
+        <span class="icon" aria-hidden="true">👤</span>
+        <span data-i18n="nav.profile">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <aside class="toast-stack" aria-live="polite">
+    <div class="toast toast--success" role="status">
+      <span class="toast__icon" aria-hidden="true">🔗</span>
+      <div class="toast__content">
+        <span class="toast__title" data-i18n="assign.toastTitle">Pass assigned</span>
+        <span data-i18n="assign.toastBody">Metro Unlimited now works with your virtual card.</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="modal-overlay" data-modal="assign-switch" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="assignModalTitle">
+      <header class="modal__header">
+        <h2 class="modal__title" id="assignModalTitle" data-i18n="assign.modalTitle">Switch cards?</h2>
+        <button class="button button--ghost button--icon" type="button" aria-label="Close" data-i18n="assign.modalClose">✖</button>
+      </header>
+      <div class="dialog">
+        <p data-i18n="assign.modalCopy">Current ride sessions will end when you move this pass to another card.</p>
+      </div>
+      <div class="modal__actions">
+        <button class="button button--ghost" type="button" data-i18n="assign.modalCancel">Cancel</button>
+        <button class="button button--primary" type="button" data-i18n="assign.modalConfirm">Switch now</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

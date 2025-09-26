@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FAQ · Smart Tap Nepal</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+</head>
+<body data-page="faq">
+  <div class="page">
+    <header class="page__header">
+      <h1 class="page__header-title" data-i18n="faq.title">Frequently asked questions</h1>
+      <p class="page__header-subtitle" data-i18n="faq.subtitle">Answers about tapping, top-ups, passes, and security</p>
+    </header>
+
+    <main class="page__content">
+      <section class="section">
+        <h2 class="section__title" data-i18n="faq.generalTitle">General</h2>
+        <ul class="list">
+          <li class="list__item">
+            <strong data-i18n="faq.q1">How do I top-up my card?</strong>
+            <p class="text-muted" data-i18n="faq.a1">Use eSewa or Khalti in the Top-up section. Funds appear instantly.</p>
+          </li>
+          <li class="list__item">
+            <strong data-i18n="faq.q2">What happens if my phone is offline?</strong>
+            <p class="text-muted" data-i18n="faq.a2">Offline taps queue securely and sync when you reconnect.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title" data-i18n="faq.securityTitle">Security & privacy</h2>
+        <ul class="list">
+          <li class="list__item">
+            <strong data-i18n="faq.q3">Is my data safe?</strong>
+            <p class="text-muted" data-i18n="faq.a3">Yes. We use encryption and two-factor login for every account.</p>
+          </li>
+          <li class="list__item">
+            <strong data-i18n="faq.q4">How to lock a lost card?</strong>
+            <p class="text-muted" data-i18n="faq.a4">Go to Report Lost and tap “Lock all cards immediately”.</p>
+          </li>
+        </ul>
+        <div class="skeleton-stack" aria-hidden="true">
+          <span class="skeleton skeleton--line"></span>
+          <span class="skeleton skeleton--line" style="width:70%;"></span>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title" data-i18n="faq.moreTitle">Still need help?</h2>
+        <div class="grid grid--two">
+          <a class="button button--ghost" href="support_help.html" data-i18n="faq.support">Open help centre</a>
+          <a class="button button--ghost" href="contact_us.html" data-i18n="faq.contact">Contact us</a>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Primary">
+      <a class="bottom-nav__item" data-page="dashboard" href="dashboard_home.html">
+        <span class="icon" aria-hidden="true">🏠</span>
+        <span data-i18n="nav.home">Home</span>
+      </a>
+      <a class="bottom-nav__item" data-page="topup" href="top_up_recharge.html">
+        <span class="icon" aria-hidden="true">💰</span>
+        <span data-i18n="nav.topup">Top-up</span>
+      </a>
+      <a class="bottom-nav__item bottom-nav__item--highlight" data-page="tap" href="tap.html">
+        <span class="bottom-nav__highlight-circle">
+          <span class="icon" aria-hidden="true">📲</span>
+        </span>
+        <span data-i18n="nav.tap">Tap</span>
+      </a>
+      <a class="bottom-nav__item" data-page="trips" href="trip_history.html">
+        <span class="icon" aria-hidden="true">🧾</span>
+        <span data-i18n="nav.trips">Trips</span>
+      </a>
+      <a class="bottom-nav__item" data-page="profile" href="user_profile.html">
+        <span class="icon" aria-hidden="true">👤</span>
+        <span data-i18n="nav.profile">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <aside class="toast-stack" aria-live="polite">
+    <div class="toast toast--info" role="status">
+      <span class="toast__icon" aria-hidden="true">❓</span>
+      <div class="toast__content">
+        <span class="toast__title" data-i18n="faq.toastTitle">FAQ updated</span>
+        <span data-i18n="faq.toastBody">New questions added for festival travel.</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="modal-overlay" data-modal="faq-feedback" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="faqModalTitle">
+      <header class="modal__header">
+        <h2 class="modal__title" id="faqModalTitle" data-i18n="faq.modalTitle">Was this answer helpful?</h2>
+        <button class="button button--ghost button--icon" type="button" aria-label="Close" data-i18n="faq.modalClose">✖</button>
+      </header>
+      <div class="dialog">
+        <div class="chip-set">
+          <button class="chip" type="button" data-i18n="faq.modalYes">Yes</button>
+          <button class="chip" type="button" data-i18n="faq.modalNo">No</button>
+        </div>
+      </div>
+      <div class="modal__actions">
+        <button class="button button--ghost" type="button" data-i18n="faq.modalSkip">Skip</button>
+        <button class="button button--primary" type="button" data-i18n="faq.modalSend">Send feedback</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>
